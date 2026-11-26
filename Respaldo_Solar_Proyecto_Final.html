@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Respaldo solar · Proyecto final | UTEC</title>
+<style>
+:root{--bg:#0d1218;--pn:#151d27;--bd:#263445;--tx:#dbe6f0;--mu:#8397ab;--sol:#f5b83d;--bat:#3ddc97;--ld:#4aa8ff;--def:#ff5d5d;--dis:#ff9a3d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.4 "Segoe UI",system-ui,sans-serif}
+h1{font-size:18px;margin:0}h2{font-size:13px;margin:0 0 6px;color:var(--mu);font-weight:600}
+header{padding:10px 16px;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+main{padding:12px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.p{background:var(--pn);border:1px solid var(--bd);border-radius:6px;padding:10px}.w{grid-column:1/-1}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.k div{border-left:3px solid var(--bd);padding-left:8px}.k b{display:block;font-size:19px}.k span{color:var(--mu);font-size:12px}
+button,select,input{background:#0f161e;color:var(--tx);border:1px solid var(--bd);border-radius:4px;padding:5px 9px;font:inherit}
+button{cursor:pointer}button:hover{border-color:var(--ld)}input[type=range]{width:100%;padding:0}
+.bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}canvas{width:100%;height:170px;display:block}
+.f{display:grid;grid-template-columns:1fr 90px;gap:4px 8px;align-items:center}.f label{color:var(--mu)}
+table{width:100%;border-collapse:collapse}td{border-bottom:1px solid var(--bd);padding:3px 4px}td+td{text-align:right}
+.fl{stroke-dasharray:7 6;animation:d 1s linear infinite;fill:none;stroke-width:3}@keyframes d{to{stroke-dashoffset:-13}}
+.bx{fill:#0f161e;stroke:var(--bd)}svg text{fill:var(--tx);font-size:11px}
+#house{border-radius:6px;padding:8px;display:flex;gap:8px;flex-wrap:wrap;transition:background .3s}
+.ch{border:1px solid var(--bd);border-radius:4px;padding:5px 9px;opacity:.35}.ch.on{opacity:1;border-color:var(--ld);background:#17304a}
+.pidb{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px}.pidb i{border:1px solid var(--bd);padding:3px 7px;border-radius:4px;font-style:normal}
+.wv{animation:wv 2.2s linear infinite}@keyframes wv{to{transform:translateX(-120px)}}
+.pulse{animation:pl 1.3s ease-in-out infinite}@keyframes pl{50%{filter:drop-shadow(0 0 12px currentColor)}}
+.sk text{stroke:#0009;stroke-width:3px;paint-order:stroke}.tb button.on{background:#17304a;border-color:var(--ld)}
+.bs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.bs div{background:#0f161e;border:1px solid var(--bd);border-radius:6px;padding:8px}.bs b{display:block;font-size:20px}.bs span{color:var(--mu);font-size:12px}
+.dvg{transition:opacity .3s}
+:root{--bg:#060c18;--pn:#0d1a2f;--bd:#25436b;--tx:#eaf2ff;--mu:#93b3da;--sol:#ffb020;--bat:#22e6a8;--ld:#29b6ff;--def:#ff4d6d;--dis:#ff8a3d}
+body{background:radial-gradient(1200px 600px at 20% -10%,#12294a,transparent),var(--bg);font-size:14px}
+header{background:linear-gradient(90deg,#0b2a52,#0d1a2f);border-bottom:2px solid var(--ld);padding:12px 20px}
+header h1{letter-spacing:.5px}header h1:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--bat);box-shadow:0 0 8px var(--bat);margin-right:10px}
+#mtag{background:#0a1424;border:1px solid var(--ld);color:var(--ld)!important;padding:3px 12px;border-radius:3px;font-weight:600}
+main{max-width:1700px;margin:0 auto;padding:14px 20px;gap:14px}
+.p{background:linear-gradient(180deg,#112240,#0c182b);border:1px solid var(--bd);border-top:3px solid var(--ld);border-radius:4px}
+h2{color:var(--ld);text-transform:uppercase;letter-spacing:1px;font-size:12px;font-weight:700;margin-bottom:10px}
+.k{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}.k div{background:#0a1424;border:1px solid var(--bd);border-left:4px solid var(--ld);border-radius:3px;padding:8px 10px}
+.k div:nth-child(3n+1){border-left-color:var(--sol)}.k div:nth-child(3n+2){border-left-color:var(--bat)}.k b{font-size:21px;font-variant-numeric:tabular-nums}
+button,select,input{background:#0a1424;border:1px solid #2f5a94;border-radius:3px}button{font-weight:600}button:hover{background:#17335c;border-color:var(--ld)}
+#bPlay{background:#0e7a54;border-color:var(--bat)}#bPause{background:#7a5a0e;border-color:var(--sol)}#bSave{border-color:var(--bat)}[data-e]{border-color:var(--sol);color:var(--sol)}
+.tb{display:flex;gap:4px;padding:0;background:none;border:none;border-bottom:2px solid var(--bd);border-radius:0}.tb button{border-radius:3px 3px 0 0;border-bottom:none;padding:9px 18px;font-size:13px}.tb button.on{background:var(--ld);color:#031428;border-color:var(--ld)}
+td{padding:6px 8px}table tr:nth-child(even){background:#0a1424}.bx{fill:#0a1424;stroke:#2f5a94}input[type=range]{accent-color:var(--ld)}
+
+:root{--pn:rgba(11,22,45,.86);--ib:#0a1424;--hc:#29b6ff}
+.p{background:var(--pn);backdrop-filter:blur(6px);border-color:var(--bd);box-shadow:0 4px 18px #0003}
+h2{color:var(--hc)}header{background:var(--pn)!important;backdrop-filter:blur(8px);position:relative;z-index:6}
+button,select,input,.k div,.bs div,.bx,#bbody{background:var(--ib);color:var(--tx)}.bx,#bbody{fill:var(--ib)}table tr:nth-child(even){background:var(--ib)}
+.tb button{background:var(--pn)}.tb button.on{background:var(--ld);color:#031428}
+main{position:relative;z-index:1;grid-template-columns:repeat(auto-fit,minmax(560px,1fr));max-width:1800px}
+canvas{height:340px}#c6,#c5{height:340px}
+.f{grid-template-columns:repeat(3,1fr 120px);gap:10px 18px}
+.sk text,#maq text{fill:#fff}#bsoc{fill:#fff!important}#maq .bx{fill:#0d1a2f;stroke:#2f5a94}
+#bgstars,#clouds{position:fixed;inset:0;z-index:0;pointer-events:none}
+.st{position:absolute;width:2px;height:2px;border-radius:50%;animation:tw 3s ease-in-out infinite}@keyframes tw{50%{opacity:.25}}
+.cl{position:absolute;left:-400px;width:340px;height:90px;border-radius:50%;background:rgba(255,255,255,.75);filter:blur(16px);animation:cd linear infinite}@keyframes cd{to{transform:translateX(130vw)}}
+#shoot{position:absolute;top:8vh;left:60vw;width:120px;height:2px;background:linear-gradient(90deg,#fff,transparent);opacity:0;animation:sh 11s linear infinite}
+@keyframes sh{0%,90%{opacity:0;transform:translate(0,0) rotate(28deg)}92%{opacity:1}100%{opacity:0;transform:translate(-420px,230px) rotate(28deg)}}
+.bub{animation:rise 2.4s linear infinite;opacity:0}@keyframes rise{0%{transform:translateY(0);opacity:0}20%{opacity:.7}100%{transform:translateY(-200px);opacity:0}}
+
+.p{border-top:1px solid var(--bd);padding:16px}h2{text-transform:none;letter-spacing:0;font-size:17px;color:var(--tx);margin-bottom:12px}
+main{max-width:1400px;gap:20px}.k{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}.k div{border:none;border-left:4px solid var(--ld);background:none;padding:4px 12px}.k b{font-size:28px}
+.seg{display:inline-flex}.seg button{border-radius:0}.seg button.on{background:var(--ld);color:#031428}
+#sct{width:100%}#sct th{text-align:left;padding:8px;color:var(--mu);font-weight:600}#sct td{padding:11px 8px;text-align:left!important}#sct tr[data-i]{cursor:pointer}#sct tr[data-i]:hover{background:var(--ib)}
+.ch2{display:inline-block;padding:2px 11px;border-radius:12px;font-weight:700;font-size:12px;margin-right:8px;color:#fff}.ch2.g{background:#14a673}.ch2.r{background:#d93a55}.ch2.a{background:#ffb020;color:#2a1a00}
+.mj{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}.cd{background:var(--ib);border-radius:8px;padding:16px;border-left:4px solid var(--bat)}.cd.s{border-left-color:var(--sol)}.cd b{display:block;font-size:16px;margin-bottom:4px}.cd span{color:var(--mu)}.cd i{display:block;margin-top:10px;font-style:normal;font-size:12px;font-weight:700;color:var(--hc)}
+:root{--bg:#f4f2ec;--pn:#fffefa;--bd:#dcded6;--tx:#172820;--mu:#516158;--ld:#16644e;--bat:#207959;--sol:#946005;--ib:#edf0e9;--ink:#102b23;--lime:#d6ef9b}
+body{background:var(--bg);font:15px/1.5 system-ui,sans-serif}
+#bgstars,#clouds{display:none}
+header{background:var(--pn)!important;position:static;border:0;border-bottom:1px solid var(--bd);padding:12px max(20px,calc((100% - 1240px)/2));align-items:center;gap:16px}
+header h1{font-size:14px;letter-spacing:0;white-space:nowrap}header h1:before{display:none}
+.brand{display:flex;align-items:center;gap:10px}.mark{display:grid;place-items:center;background:var(--ink);color:var(--lime);width:34px;height:34px;border-radius:50%;font-size:20px}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+main,#deck{max-width:1280px;margin:auto;padding:22px 20px 42px;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+main>.p{min-width:0}.p{box-shadow:none;border:1px solid var(--bd);border-radius:12px;background:var(--pn);backdrop-filter:none;padding:18px}
+.hero{padding:clamp(24px,4vw,53px);background:var(--ink);color:#fbfdf6;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(240px,1fr);gap:28px;align-items:center;border-radius:16px}
+.eyebrow{color:var(--ld);font-weight:750;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px}
+.hero .eyebrow{color:var(--lime)}.hero h2,.slide h2{font:normal clamp(37px,6vw,73px)/.99 Georgia,serif;letter-spacing:-.05em;margin:0 0 15px;color:inherit}
+.hero p:not(.eyebrow){color:#d4e2d7;margin:0;max-width:56ch}.brief{border-left:1px solid #ffffff40;padding-left:25px}
+.brief strong{display:block;font:normal clamp(46px,6vw,74px)/1 Georgia,serif;color:var(--lime)}.brief span{display:block;margin-top:8px;color:#d4e2d7}
+#mtag{background:var(--ib);color:var(--ld)!important;border:0;padding:4px 10px;border-radius:5px;font-size:12px}
+h2{font-size:19px;margin:0 0 8px}
+button,select,input{min-height:36px;background:var(--pn);color:var(--tx);border:1px solid #c4cfc6;border-radius:6px;padding:6px 10px}
+button:hover{background:#e9eee5;border-color:var(--ld)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #479e82;outline-offset:2px}
+.primary,#bPlay{color:white;background:var(--ld);border-color:var(--ld)}.primary:hover,#bPlay:hover{background:#114b3c}
+#bPause,#bSave{background:var(--pn);border-color:#c4cfc6}
+#tabs{border:0;display:flex;flex-wrap:wrap;gap:5px;background:transparent;padding:0}.tb button{padding:9px 13px;border:1px solid transparent;border-radius:6px;color:var(--mu);background:transparent}.tb button.on,.seg button.on,#bSave[aria-pressed=true]{background:#dfebe0;color:#144c3b;border-color:#adc7b6}
+.seg{gap:3px}.seg button{border-radius:6px}.bar{gap:7px}.transport{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.timeline{margin-top:9px;display:flex;align-items:center;gap:12px}.timeline input{min-height:25px}.timeline span{white-space:nowrap;font-size:12px;color:var(--mu)}.controls{position:sticky;top:0;z-index:5}.controls small{color:var(--mu)}
+.k{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.k div{border-left:1px solid var(--bd);padding:0 0 0 12px}.k div:nth-child(n){border-color:var(--bd)}.k b{font-size:clamp(16px,2vw,27px);line-height:1.15}.k #k_st{font-size:15px}.k span{display:block;margin-top:5px}.readout{padding:16px 13px}
+.summary{font-size:13px;margin:12px 0 0;color:var(--mu);border-top:1px solid var(--bd);padding:10px 0 0}
+.visual{background:#122a24;color:#f5f8ef}.visual h2{color:#f5f8ef}.visual p{color:#c9dbce;margin:0 0 10px;font-size:13px}.visual svg{display:block}.visual .bx,#bbody{fill:#132c25}.visual .bs div{background:#1b372e;border-color:#405a4e}.visual .bs span{color:#c9dbce}
+#bstats{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.bs div{min-width:0}.bs b{font-size:15px}
+canvas,#c5{height:245px}.chart-note{color:var(--mu);margin:0;font-size:13px}
+.f{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.f label{display:flex;flex-direction:column;gap:4px;font-size:13px}.f select,.f input{width:100%}
+#sct{min-width:620px}#sct table{background:var(--pn)}#sct td,#sct th{padding:9px}#sct small{display:block;color:var(--mu)}#sct .scenario{background:transparent;border:0;text-align:left;color:var(--ld);padding:3px 0;text-decoration:underline;text-underline-offset:3px}.ch2.g{color:#164c37;background:#d9eee2}.ch2.r{color:#832638;background:#f7e1e6}.ch2.a{background:#f4e7c8}
+.mj{grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))}.cd{border-left:2px solid var(--ld)}.cd i{color:var(--ld)}
+#deck{display:block}#deck[hidden],main[hidden],.slide[hidden]{display:none!important}
+.slide{min-height:min(68vh,680px);display:flex;flex-direction:column;justify-content:center;background:var(--pn);border:1px solid var(--bd);border-radius:16px;padding:clamp(24px,5vw,70px)}
+.slide h2{max-width:18ch}.slide p{max-width:69ch}.slide .intro{font-size:clamp(16px,2vw,21px);color:var(--mu);margin:2px 0 18px}.slide .eyebrow{margin-bottom:18px}
+.slide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:14px 0}.slide-grid>div{border-top:2px solid var(--ld);padding:12px 0}.slide-grid b{display:block;font-size:clamp(20px,2.5vw,35px);line-height:1.1;margin-bottom:7px;color:var(--ld)}.slide-grid span,.slide .pending{color:var(--mu)}
+.slide .pending{font-size:13px}.slide button{align-self:flex-start}.deck-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}.deck-nav button:disabled{opacity:.4;cursor:default}
+.validation td:first-child{font-weight:600;width:51%}.validation td+td{text-align:left}.validation td,.validation th{padding:9px 8px}.validation th{text-align:left;color:var(--ld)}
+footer{max-width:1280px;margin:auto;padding:0 20px 24px;color:var(--mu);font-size:13px}
+@media(max-width:940px){.k{grid-template-columns:repeat(3,minmax(0,1fr))}.f{grid-template-columns:repeat(2,minmax(0,1fr))}.controls{position:static}}
+@media(max-width:720px){main{grid-template-columns:minmax(0,1fr);padding:12px}.hero,.slide-grid{grid-template-columns:minmax(0,1fr)}.brief{border-left:0;border-top:1px solid #ffffff40;padding:14px 0 0}.p{padding:12px}.k{gap:8px}.k div{padding-left:6px}#bstats{grid-template-columns:repeat(2,1fr)}.timeline span{display:none}.slide-grid{gap:4px}.slide{min-height:0}.transport{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{--bg:#f4f6f2;--pn:#ffffff;--ink:#082520;--ld:#13654b;--lime:#dcf496;--bd:#dae5da;--tx:#122923;--mu:#4c6058;--sun:#ffd36a}
+body{background:linear-gradient(125deg,#e8eee5,#f7f8f4 35%,#f2f5ec);min-height:100vh}
+header{background:#fbfcf9!important}.hero{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 84% 5%,#496f3e 0,transparent 48%),linear-gradient(120deg,#081a20,#0d3628 80%);min-height:290px}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.26;background:repeating-linear-gradient(90deg,transparent 0 49px,#acc18755 49px 50px),repeating-linear-gradient(0deg,transparent 0 49px,#acc18755 49px 50px);mask-image:linear-gradient(90deg,transparent 25%,#000)}
+.hero .brief strong{color:var(--sun)}.hero .brief{border-color:#c5e9b25c}.hero h2{max-width:14ch}.p{border-radius:15px}.controls{border:1px solid #bdcfbf;box-shadow:0 10px 24px #102d1610}.visual{background:#122c28}.visual h2{color:#dcf496}.readout{border-top:3px solid var(--ld)}.summary{font-weight:600}.k b{font-variant-numeric:tabular-nums}.timeline input{accent-color:#17775b}
+button{position:relative;overflow:hidden;transition:background .22s,color .22s,border-color .22s,transform .18s}
+button:active:not(:disabled){transform:scale(.97)}.ripple{position:absolute;left:var(--x);top:var(--y);width:16px;height:16px;background:currentColor;border-radius:50%;pointer-events:none;animation:ripple .55s ease-out both}
+@keyframes ripple{from{transform:translate(-50%,-50%) scale(.4);opacity:.38}to{transform:translate(-50%,-50%) scale(17);opacity:0}}
+.enter{animation:enter .36s cubic-bezier(.2,.8,.2,1) both}@keyframes enter{from{opacity:.5;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.emphasis{animation:emphasis .65s ease-out}@keyframes emphasis{30%{box-shadow:0 0 0 5px #69bc8e80}}
+.solar-scene{position:relative;min-height:170px;background:var(--horizon,#102338);transition:background .38s}.solar-scene svg{width:100%;height:clamp(170px,25vw,300px)!important}.solar-info{position:absolute;left:clamp(12px,3vw,38px);top:16px;display:grid;padding:10px 14px;border-radius:10px;background:#071e24d9;color:#f4f8ef;font-variant-numeric:tabular-nums}.solar-info strong{font-size:clamp(17px,3vw,32px);line-height:1.1}.solar-info span{font-size:12px;color:#d8e9da}
+#solar-potential{position:absolute;bottom:12px;right:clamp(12px,3vw,38px);color:#fff;background:#071e24df;border-radius:999px;padding:5px 12px;font-size:13px}
+#stars{transition:opacity .25s}.solar-atmosphere{transition:opacity .25s}.sk text{font-weight:650}
+.slide{position:relative;overflow:hidden}.slide-header{background:#0c2925;color:white}.slide-header .intro,.slide-header .pending{color:#d6e5da}.slide-header .eyebrow{color:#dcf496}.slide-header h2{max-width:19ch}
+.house-stage{height:clamp(112px,19vw,215px);position:relative;overflow:hidden;border-radius:12px;background:linear-gradient(#122640,#416574);isolation:isolate}
+.house-stage::before{content:"";position:absolute;inset:0;background:linear-gradient(#d38956,#f7c983 79%,#698870);animation:sky-cycle 11s ease-in-out infinite alternate;z-index:-2}
+@keyframes sky-cycle{0%,14%{opacity:1}55%,100%{opacity:0}}
+.house-stage::after{content:"";position:absolute;inset:77% 0 0;background:#162f2a;z-index:-1}
+.house-body{position:absolute;bottom:19%;left:49%;width:105px;height:52px;background:#1f2e32;border-radius:0 0 4px 4px}
+.house-body::before{content:"";position:absolute;bottom:100%;left:-13px;width:131px;height:45px;background:#14282b;clip-path:polygon(0 100%,50% 0,100% 100%)}
+.house-body i{position:absolute;inset:13px auto auto 12px;width:25px;height:24px;background:#375058;border:2px solid #536468;display:block}.house-body i+i{left:auto;right:12px}.lit i{background:#ffd278;box-shadow:0 0 28px #ffc355}
+.house-stage.lit::before{animation:none;opacity:0}.house-stage span{position:absolute;left:15px;bottom:10px;color:white;font-size:12px}
+blockquote{margin:12px 0;padding:12px 16px;border-left:3px solid #eeb856;background:#f9f2de;color:#553815;font:italic clamp(17px,2.4vw,24px)/1.35 Georgia,serif;border-radius:0 8px 8px 0}
+.cues{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.cues button{background:#e5efe3;color:#174b38}.slide a{color:inherit;text-underline-offset:3px}
+.flowline,.climate{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.flowline span,.climate span{padding:7px 11px;border-radius:6px;background:#ffffff17;color:#fff}.climate span{background:#e7efe7;color:#183f32}.source{font-size:12px;margin:4px 0 12px}
+.team-panel{max-width:min(960px,calc(100vw - 24px));width:920px;max-height:90vh;padding:0;border:1px solid #adbcaf;border-radius:16px;color:var(--tx);background:var(--pn);box-shadow:0 24px 90px #05181370}.team-panel::backdrop{background:#061c19a8}.team-top{padding:15px 20px;background:#11362e;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px}.team-top h2{margin:0;color:white}.team-body{padding:18px 20px}.speaker-picker{display:flex;flex-wrap:wrap;gap:6px}.speaker-picker button[aria-pressed=true]{background:var(--ld);color:white}.speaker-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0}.speaker-meta strong{font-size:22px}.speech-copy{padding:0 15px;border-left:2px solid #a8caad;max-height:40vh;overflow:auto}.speaker-tip{background:#eef4e9;border:1px solid #dce8d8;border-radius:8px;padding:10px 12px}.speaker-tip p{margin:4px 0}.speech-copy p{max-width:78ch}
+#slide-mini{white-space:nowrap}.validation tr.social-row{background:#fff4da}.validation tr.expert-row{background:#e6f2e8}
+@media(max-width:640px){header{padding:10px 12px}.team-top,.team-body{padding:12px}.solar-info{top:10px}.solar-scene svg{min-height:165px}.house-body{left:60%}}
+@media(prefers-reduced-motion:reduce){.ripple{display:none!important}}
+.case-mark{background:#fff0ca!important;box-shadow:inset 3px 0 #ad740a}
+.expo-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.expo-nav button[aria-pressed=true],.model-nav button[aria-pressed=true]{background:#165e46;color:#fff;border-color:#165e46}.expo-nav button{flex:1 1 150px}
+#deck .slide{justify-content:flex-start;padding:clamp(17px,3vw,38px);min-height:0}.slide h2{font-size:clamp(32px,5vw,63px);max-width:24ch}.slide h3{margin:8px 0;font-size:clamp(20px,2.5vw,32px)}.slide .house-stage{height:clamp(95px,13vw,155px)}
+.table-scroll{overflow-x:auto}.tech-table caption{text-align:left;font-size:16px;font-weight:700;padding:7px 0}.tech-table th[scope=row]{width:48%;color:#243e35}.tech-table small{display:block}
+.model-nav{margin:8px 0 18px}.model-panel[hidden]{display:none}.model-layout,.review-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}.model-art{background:#10362e;border-radius:13px;color:white;min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px}.model-handle{border:5px solid #bcd78d;border-bottom:0;border-radius:10px 10px 0 0;width:72px;height:19px}.model-box{width:min(220px,95%);background:#205744;border:2px solid #bcd78d;border-radius:11px;padding:13px;display:grid;gap:8px;text-align:center;font-weight:700}.model-screen{background:#e0f4af;color:#204535;border-radius:5px;padding:6px}.model-ports{background:#d9e9ce;color:#204535;border-radius:5px;padding:6px}.heavy,.model-battery{background:#f7d484;color:#402d11}.model-wheels{display:flex;justify-content:space-between;width:min(180px,80%)}.model-wheels i{height:21px;width:24px;background:#081814;border-radius:0 0 7px 7px}.model-box.cutaway{grid-template-columns:1fr 1fr}.cutaway div{padding:10px 4px;border:1px solid #adc590;border-radius:5px}.model-battery{grid-column:1/-1;margin-top:24px}.tour{padding-left:22px}.tour li{padding:8px 0}.tour span{display:block;color:var(--mu)}.review-grid{align-items:stretch}.review-grid section{background:#eef4eb;border-radius:10px;padding:12px}.review-grid section+section{background:#fcf5e3}.review-grid p{margin:5px 0}.review-grid blockquote{font-size:18px;margin-bottom:0}
+@media(max-width:680px){.model-layout,.review-grid{grid-template-columns:1fr}.tech-table{min-width:490px}}
+#expo-demo{margin:10px 0 16px}.demo-strip{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.demo-strip button[aria-pressed=true]{background:#154e40;color:white}.demo-timeline{margin:10px 0;display:grid;grid-template-columns:auto minmax(80px,1fr) auto;gap:10px;font-size:12px}.demo-timeline input{min-height:26px}
+#expo-panels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px;align-items:stretch}#expo-panels>.p{min-width:0}#expo-panels .solar-scene{grid-column:1/-1}#expo-panels .solar-scene svg{height:clamp(145px,21vw,255px)!important}#expo-panels canvas{height:210px}#expo-panels .visual h2{font-size:18px}#expo-panels .visual svg{max-height:235px!important}
+.expo-details{padding:12px;background:#edf4ec;border-radius:11px;margin:8px 0 12px}.expo-details summary{cursor:pointer;font-weight:700}.expo-details[open] summary{margin-bottom:10px}#expo-review>.p{background:transparent;padding:0;border:0}
+.neighborhood{position:relative;isolation:isolate;background:#102438;overflow:hidden;border-radius:15px;min-height:clamp(195px,26vw,320px);color:white}.landscape{position:absolute;inset:0;background:radial-gradient(ellipse at 80% 65%,#415f73,transparent 64%),linear-gradient(#0a172c,#244654)}.luna{width:34px;height:34px;border-radius:50%;position:absolute;left:77%;top:12%;background:#f4efd1;box-shadow:0 0 32px #e8e7c966}.constellation{position:absolute;left:12%;top:17%;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:13vw 1vh #fff,25vw 3vh #fff,40vw -1vh #fff,53vw 5vh #fff,57vw 2vh #fff,65vw -1vh #fff;animation:sky-stars 3s ease-in-out infinite alternate}@keyframes sky-stars{to{opacity:.32}}
+.hills{position:absolute;inset:20% 0 0;background:#284c53;clip-path:polygon(0 45%,12% 30%,23% 45%,33% 17%,43% 34%,54% 12%,69% 35%,81% 20%,100% 45%,100% 100%,0 100%)}.road{position:absolute;inset:72% 0 0;background:#162b32;border-top:1px solid #83a7a44d}
+.neighbor{position:absolute;bottom:28%;width:clamp(53px,12vw,145px);height:23%;background:#17383d;border:1px solid #577672}.neighbor:before{content:"";position:absolute;bottom:100%;left:-8%;width:116%;height:55%;background:#152b39;clip-path:polygon(0 100%,50% 0,100% 100%)}.n1{left:12%}.n2{left:39%;height:31%}.n3{left:69%;height:21%}.neighbor i{background:#2d5358;position:absolute;left:15%;top:24%;width:23%;height:34%;border:2px solid #547270;border-radius:2px;transition:background .6s,box-shadow .6s}.neighbor i+i{left:59%}
+.powered .n2 i{background:#ffe095;box-shadow:0 0 26px #ffc66e,0 0 45px #ffc66e88}.solar-roof{position:absolute;left:46%;bottom:59%;width:clamp(30px,5vw,65px);height:9%;transform:skew(-23deg) rotate(21deg);background:repeating-linear-gradient(90deg,transparent 0 10px,#88adb3 10px 11px),repeating-linear-gradient(0deg,#284b67 0 8px,#88adb3 8px 9px);border:2px solid #789daa}
+.energy-route{position:absolute;left:51%;bottom:44%;height:17%;width:10%;border-radius:0 0 12px 0;border-right:2px dashed #e6fa96;border-bottom:2px dashed #e6fa96;opacity:0}.powered .energy-route{opacity:1;animation:energy .85s ease-in-out 3 alternate}@keyframes energy{to{opacity:.32}}
+.person{position:absolute;bottom:24%;left:24%;width:24px;height:47px;animation:walk 6s ease-in-out infinite alternate;filter:drop-shadow(0 2px 2px #0008)}.person i{position:absolute;top:0;left:7px;width:12px;height:12px;background:#d89e76;border-radius:50%;border-top:3px solid #212632}.person b{position:absolute;top:12px;left:4px;width:17px;height:18px;background:#80b799;border-radius:5px}.person em{position:absolute;top:28px;left:6px;width:13px;height:17px;border-left:5px solid #263748;border-right:5px solid #263748;transform-origin:top;animation:step .65s ease-in-out infinite alternate}.child{left:29%;transform:scale(.73);transform-origin:bottom;animation-delay:.2s}.child b{background:#e9b56d}@keyframes walk{0%,15%{translate:0 0}85%,100%{translate:clamp(30px,9vw,100px) 0}}@keyframes step{to{transform:skewX(12deg)}}
+.scene-caption{position:absolute;inset:auto 12px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}.scene-caption strong{font-size:clamp(13px,2vw,19px);text-shadow:0 2px 6px #000}.scene-switch{background:#f9e6a6;color:#163628;border:0}
+.model-front .model-box{animation:cart-roll 2s ease-in-out both}.model-inside .model-battery{animation:seat-battery 1.2s ease-out both}@keyframes cart-roll{from{translate:-22px 0;opacity:.65}}@keyframes seat-battery{from{translate:0 -20px;opacity:.3}}
+@media(max-width:760px){#expo-panels{grid-template-columns:minmax(0,1fr)}.demo-timeline{grid-template-columns:auto minmax(0,1fr)}#expo-clock{grid-column:1/-1}.scene-caption{inset:auto 8px 8px}.scene-switch{max-width:145px}}
+.speech-cues{align-self:stretch;margin:12px 0;gap:7px;padding:8px;border:1px solid #dce8d9;border-radius:10px;background:#edf4ec;color:#183f32}.speech-cues button[aria-pressed=true]{color:white;background:#165e46;border-color:#165e46}.slide-header .speech-cues{background:#23483e;border-color:#427161}.stage-direction{color:#3f5d4c;font-style:italic;font-size:13px}
+.cue-focus{animation:cue-focus 1.4s ease-out}@keyframes cue-focus{20%{box-shadow:0 0 0 4px #c5ea7b}}.energy-sequence span{animation:energy-stop .54s ease-out both}.energy-sequence span:nth-of-type(2){animation-delay:.38s}.energy-sequence span:nth-of-type(3){animation-delay:.76s}.energy-sequence span:nth-of-type(4){animation-delay:1.14s}@keyframes energy-stop{from{opacity:.35;translate:0 5px}to{background:#d9ed9a;color:#112d23;opacity:1;translate:0 0}}
+.read-row{animation:read-row 1.6s var(--row-delay) both}@keyframes read-row{0%,100%{background:transparent}30%,68%{background:#fff0ba}}.landscape .person,.landscape .person em{animation-play-state:paused}.powered .landscape .person,.powered .landscape .person em{animation-play-state:running}.powered .n2{filter:drop-shadow(0 0 12px #ffcc734a)}
+#deck .slide{overflow:visible}.speech-cues{position:sticky;top:8px;z-index:3;box-shadow:0 4px 16px #0b33241f}.slide-header .flowline{margin-top:12px}
+</style></head><body>
+<header>
+ <div class="brand"><span class="mark" aria-hidden="true">☀</span><h1>Respaldo solar</h1></div>
+ <div class="top-actions"><button id="open-team">Guía del equipo</button><button id="full">Pantalla completa</button><button class="primary" id="presentation">Modo exposición</button></div>
+</header>
+<main id="simulator">
+<section class="hero w" id="hero">
+ <div><p class="eyebrow">UTEC · Proyectos Interdisciplinarios 3 · Grupo 5</p>
+ <h2>Respaldo solar para el hogar</h2>
+ <p>Simulación de un sistema transportable con batería para mantener la iluminación, la comunicación y la refrigeración durante un corte de luz.</p></div>
+ <div class="brief"><strong>48 h</strong><span>de simulación minuto a minuto. Compara el diseño original y el diseño 2.0 bajo el mismo corte.</span></div>
+</section>
+<nav class="p w tb" id="tabs" aria-label="Vistas de la evaluación técnica"></nav>
+<section class="p w controls" aria-label="Controles de simulación">
+ <div class="transport">
+  <div class="bar"><span id="mtag"></span><span class="seg" aria-label="Diseño"><button id="dOrig">Original</button><button id="dNew">Diseño 2.0</button></span><button id="bSave">Ahorro</button></div>
+  <div class="bar"><button id="bPlay">▶ Reproducir</button><button id="bPause">Pausar</button><button id="bRes">Reiniciar</button><select id="spd" aria-label="Velocidad de simulación" title="Minutos simulados por segundo real"><option value="1">1×</option><option value="5">5×</option><option value="20">20×</option><option value="60" selected>60×</option><option value="120">120×</option></select></div>
+ </div>
+ <div class="timeline"><span>0 h</span><input type="range" aria-label="Minuto simulado" id="sl" min="0" max="2880" value="0"><span>48 h</span></div>
+ <div class="transport"><div class="bar"><button id="bBk">−1 h</button><button id="bFw">+1 h</button><button data-h="6">Amanecer</button><button data-h="12">Mediodía</button><button data-h="18">Atardecer</button><button data-h="22">Noche</button></div><small id="clk"></small></div>
+</section>
+<section class="p w readout" aria-label="Resultados de la simulación"><div class="k" id="kpi"></div><p class="summary" id="summary"></p></section>
+<div class="p w solar-scene" id="solar-scene" data-t="g" style="padding:0;overflow:hidden">
+<div class="solar-info"><strong id="solar-time"></strong><span id="solar-phase"></span></div>
+<span id="solar-potential"></span><svg class="sk" viewBox="0 0 800 140" width="100%" style="display:block;height:clamp(125px,19vw,175px)" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+<defs><linearGradient id="skyBg" x2="0%" y2="100%"><stop id="sky-top"/><stop id="sky-bottom" offset="1"/></linearGradient><radialGradient id="solar-halo"><stop stop-color="#ffdf80" stop-opacity=".8"/><stop offset="1" stop-color="#ffc955" stop-opacity="0"/></radialGradient></defs>
+<rect width="800" height="140" fill="url(#skyBg)"/><g id="stars" fill="#fff"></g>
+<path id="ridge" d="M0 125L75 86l48 15 77-38 85 44 69-26 58 19 102-36 56 25 58-33 88 48 84-26v62H0z" fill="#263e46"/>
+<path d="M120 125Q400 -50 680 125" fill="none" stroke="#ffffff66" stroke-dasharray="4 5"/><circle id="sunG" r="52" fill="url(#solar-halo)"/><circle id="sun" r="17" fill="#ffd34d"/><circle id="moon" r="13" fill="#e4ebf7"/><path id="gnd" d="M0 117q135-15 220 0t190 1q140-16 237 0t153-7v29H0z"/>
+<g stroke="#aac2bd" stroke-width="1" fill="#244859"><path d="M575 108h69l12 14h-85z"/><path fill="none" d="M589 108l-1 14m19-14 2 14m14-14 5 14m-50-8h71m-45 8v8m-15 0h30"/></g>
+<text x="130" y="136" text-anchor="middle">06:00</text><text x="400" y="136" text-anchor="middle">12:00</text><text x="668" y="136" text-anchor="middle">18:00</text></svg></div>
+<div class="p visual" data-t="g"><h2>Batería LiFePO₄ · 51,2 V</h2><p>La línea inferior indica la reserva de protección.</p><div>
+<svg viewBox="0 0 560 310" style="width:100%;max-height:230px"><clipPath id="bcp"><rect x="83" y="33" width="234" height="254" rx="10"/></clipPath>
+<rect x="170" y="12" width="60" height="18" rx="4" fill="#263445"/><rect id="bbody" x="80" y="30" width="240" height="260" rx="12" fill="#0f161e" stroke-width="4"/>
+<g clip-path="url(#bcp)"><rect id="bfill" x="83" width="234" opacity=".85"/><g id="bwg"><path id="bwv" class="wv" opacity=".85" d="M0 4q30-9 60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0V30H0Z"/></g>
+<g stroke="#0d1218" stroke-width="2"><line x1="83" x2="317" y1="82" y2="82"/><line x1="83" x2="317" y1="134" y2="134"/><line x1="83" x2="317" y1="186" y2="186"/><line x1="83" x2="317" y1="238" y2="238"/></g></g>
+<line id="bl95" x1="70" x2="330" stroke="#fff" stroke-dasharray="4 3"/><line id="bl10" x1="70" x2="330" stroke="#ff5d5d" stroke-dasharray="4 3"/>
+<text id="bt95" x="334" style="font-size:12px">95 % máx.</text><text id="bt10" x="334" style="font-size:12px;fill:#ff8080">10 % mín.</text>
+<text id="bsoc" x="200" y="150" text-anchor="middle" style="font-size:52px;font-weight:700;stroke:#000a;stroke-width:4px;paint-order:stroke"></text>
+<text id="bst" x="200" y="182" text-anchor="middle" style="font-size:16px;font-weight:600;stroke:#000a;stroke-width:3px;paint-order:stroke"></text>
+<g clip-path="url(#bcp)" fill="#fff" id="bubs"></g><path id="BF" class="fl" d="M500 160H400" style="stroke-width:7"/><text id="bpw" x="410" y="140" style="font-size:15px"></text><text id="bdr" x="410" y="188" style="font-size:12px;fill:#8397ab"></text></svg>
+<div class="bs" id="bstats" style="flex:1 1 300px"></div></div></div>
+<div class="p visual" data-t="g"><h2>Consumo de la vivienda</h2><p>Los equipos iluminados están demandando energía en este instante.</p><svg id="maq" viewBox="0 0 760 300" width="100%" style="max-height:420px"></svg></div>
+<div class="p" data-t="c"><h2>Estado de carga de la batería [%]</h2><canvas id="c1" width="620" height="170"></canvas></div>
+<div class="p" data-t="c"><h2>Generación solar y demanda [W]</h2><canvas id="c2" width="620" height="170"></canvas></div>
+<div class="p" data-t="c"><h2>Carga y descarga de batería [W]</h2><canvas id="c3" width="620" height="170"></canvas></div>
+<div class="p" data-t="c"><h2>Energía acumulada [kWh]</h2><canvas id="c5" width="620" height="170"></canvas></div>
+<div class="p w" data-t="e"><h2>Escenarios: diseño original frente al diseño 2.0</h2><p style="color:var(--mu);margin:0 0 8px">Selecciona un escenario para reproducirlo con el diseño activo. La tabla compara las configuraciones de referencia de ambos diseños, con la batería inicial al 70 % salvo donde se indica otro valor.</p><div style="overflow-x:auto"><table id="sct"></table></div></div>
+<div class="p w" data-t="e"><h2>Parámetros de la simulación</h2><div class="f" id="form"></div>
+<div class="bar" style="margin-top:8px"><button id="bRst">Restaurar parámetros originales</button><button id="bCsv">Exportar CSV</button></div>
+<p style="color:var(--mu);font-size:12px">El porcentaje de sol escala la curva solar de referencia. El modo ahorro desactiva televisión y otras cargas programadas. La batería de 100 amperios hora del diseño 2.0 es un supuesto por confirmar.</p></div>
+<div class="p w" data-t="m"><h2>Mejoras al diseño · revisión de especialistas</h2><p style="color:var(--mu);margin:0 0 12px">El Ing. David Quintana fue quien más soporte dio. Activa «Diseño 2.0» para ver cómo los cambios de componentes afectan el balance de energía.</p><div class="mj"><div class="cd "><b>Descarga mínima: de 10 % a 20 %</b><span>Cuidar la vida útil: no vaciar la batería por completo.</span><i>Se ve en el simulador</i></div><div class="cd "><b>Inversor: de 1500 a 3000 vatios</b><span>Aumenta el límite de potencia AC del modelo. Se evalúa con un hervidor de 2000 vatios.</span><i>Se ve en el simulador</i></div><div class="cd "><b>Batería comercial (supuesto: 100 amperios hora)</b><span>Se observó dificultad para conseguir la batería propuesta de 80 amperios hora. Modelo comercial por confirmar.</span><i>Se ve en el simulador</i></div><div class="cd "><b>Iluminación: de 12 a 220 voltios</b><span>Más práctico: se usan los focos comunes de la casa.</span><i>Se ve en el simulador</i></div><div class="cd "><b>Paneles: 1100 vatios pico</b><span>Corrección del arreglo fotovoltaico tras la revisión.</span><i>Se ve en el simulador</i></div><div class="cd s"><b>Inversor híbrido con comunicación RS485</b><span>El inversor y la batería «se hablan» para controlar la carga.</span><i>Solo diseño · no se calcula</i></div><div class="cd s"><b>Pozo a tierra y protecciones</b><span>Puesta a tierra, protección contra sobretensión y protecciones en las líneas DC y AC, según la revisión de diseño.</span><i>Solo diseño · no se calcula</i></div></div></div>
+<details class="p w"><summary>Cómo leer los resultados</summary>
+<p>El modelo estima el balance de energía con pasos de un minuto, una curva solar de referencia y horarios de consumo definidos. Los gráficos de potencia y estado de carga permiten mover el cursor de tiempo con clic o arrastre. Las bandas sombreadas indican la noche.</p>
+<p>Las horas restantes son una estimación sin sol a partir de la demanda reciente. El caso «sin sol» de la tabla calcula el tiempo hasta el límite de descarga con los horarios del escenario. Se muestran por separado el déficit de energía del balance y el recorte por el límite de potencia del inversor.</p>
+<p>La simulación de la vivienda representa las cargas programadas. La maqueta física del proyecto sirve para evaluar traslado, conexiones y facilidad de uso.</p></details>
+</main>
+<section id="deck" aria-label="Presentación del proyecto" hidden>
+<nav class="expo-nav" id="expo-nav" aria-label="Partes de la exposición">
+<button data-part="0">1 · Problema y propuesta</button><button data-part="1">2 · Evaluación técnica</button><button data-part="2">3 · Maqueta física</button><button data-part="4">4 · Validación y cierre</button>
+</nav>
+ <article class="slide slide-header">
+  <p class="eyebrow">Parte 1 de 4 · Integrante 1 · 3 min</p>
+  <h2>Un corte de luz en casa y nuestra propuesta solar</h2>
+  <p class="intro">Una noche de corte puede dejar a una familia sin iluminación, sin comunicación y con el riesgo de que se malogren los alimentos. Proponemos un sistema transportable de respaldo solar con batería para mantener esos servicios.</p>
+  <div class="bar speech-cues" aria-label="Señales de exposición"><button data-cue="outage">Mostrar el corte</button><button data-cue="context">Mostrar el contexto</button><button data-cue="supply">Mostrar el respaldo</button></div><div id="opening-scene" class="neighborhood outage" data-neighborhood>
+<div class="landscape" aria-hidden="true">
+<div class="luna"></div><div class="constellation"></div><div class="hills"></div><div class="road"></div>
+<div class="neighbor n1"><i></i><i></i></div><div class="neighbor n2"><i></i><i></i></div><div class="neighbor n3"><i></i><i></i></div>
+<div class="solar-roof"></div><div class="energy-route"></div>
+<div class="person adult"><i></i><b></b><em></em></div><div class="person child"><i></i><b></b><em></em></div>
+</div><div class="scene-caption"><strong>La casa durante el corte</strong><button class="scene-switch" aria-pressed="false">Encender el respaldo</button></div></div><div class="flowline" id="supply-flow" aria-label="Flujo de energía"><span>Sol</span> → <span>Paneles</span> → <span>Batería</span> → <span>Vivienda</span></div><div class="slide-grid"><div><b>Iluminación</b><span>Focos para seguir usando la vivienda de noche.</span></div><div><b>Comunicación</b><span>Carga de celulares para mantenerse en contacto.</span></div><div><b>Refrigeración</b><span>Respaldo para el refrigerador durante el corte.</span></div></div>
+  <blockquote>«para que no se malogren las comidas»</blockquote><div class="climate" id="climate-cue" aria-label="Pronóstico del Niño Costero al 13 de noviembre"><span>Mar 2026 · Inicio</span><span>Feb 2027 · Magnitud extraordinaria hasta este mes</span><span>Jul 2027 · Debilitamiento progresivo proyectado</span></div>
+<p class="source"><a href="https://enfen.imarpe.gob.pe/download/comunicado-oficial-enfen-n-20-2026/">Fuente oficial ENFEN N.º 20-2026 · 13 de noviembre de 2026</a></p>
+<p class="source">Demanda diaria del caso base: <strong id="expo-daily"></strong> para las cargas simuladas.</p>
+ <p class="pending">UTEC · Proyectos Interdisciplinarios 3 · Sección C7 · Grupo 5<br>Diego Gibu, Daniel Mallqui, Giacomo Melgarejo, Ruth Quispe e Iker Rojas<br>Docente: Ludmila Volodina Egorovna de Denegri · Noviembre de 2026</p>
+ </article>
+ <article class="slide" hidden>
+  <p class="eyebrow">Parte 2 de 4 · Integrante 2 · 3 min 30 s</p>
+  <h2>¿Cuánto dura el respaldo durante un corte?</h2>
+  <p class="intro">Probamos dos días completos, minuto a minuto, y comparamos ambos diseños bajo los mismos escenarios.</p>
+  <div class="cues"><button class="primary" id="open-live">Abrir demo nocturna · 22:00</button><button data-live="2">Explorar sol al 35 %</button><button data-live="3">Explorar autonomía sin sol</button></div>
+  <div class="bar speech-cues" aria-label="Señales de exposición"><button data-cue="solar">Sol y demanda</button><button data-cue="battery">La batería de noche</button><button data-cue="compare">Comparar escenarios</button></div><section id="expo-demo" aria-label="Simulador integrado a la exposición">
+ <div class="demo-strip"><div class="bar"><button data-expo-hour="6">06:00 · Amanecer</button><button data-expo-hour="12">12:00 · Mediodía</button><button data-expo-hour="22" aria-pressed="true">22:00 · Noche</button></div><button id="expo-design">Cambiar a diseño 2.0</button></div>
+ <div class="bar demo-timeline"><label for="expo-minute">Hora simulada</label><input id="expo-minute" type="range" min="0" max="2880" value="1320"><output id="expo-clock"></output></div>
+ <p id="expo-scenario" class="summary"></p><div id="expo-panels"></div>
+ </section>
+ <details class="expo-details" id="compare-cue"><summary>Ver tabla comparativa de escenarios</summary><div class="table-scroll"><table class="validation tech-table">
+  <caption>Resultados del simulador de 48 horas</caption>
+  <thead><tr><th scope="col">Escenario</th><th scope="col">Original</th><th scope="col">Diseño 2.0</th></tr></thead><tbody id="expo-results"></tbody></table></div></details>
+  <div class="slide-grid"><div><b id="slide-demand"></b><span>Demanda total del caso base en 48 h.</span></div><div><b>100 Ah · 1100 Wp</b><span>Batería supuesta y potencia solar del diseño 2.0.</span></div><div><b>≈75 kg</b><span>Peso estimado. Costo preliminar entre S/ 6 000 y S/ 9 500.</span></div></div>
+  <p class="pending">Confirmar la batería comercial y el inversor antes de recalcular. Los resultados corresponden al modelo.</p>
+ </article>
+ <article class="slide" hidden>
+  <h2 class="maqueta-heading">Maqueta física a escala real</h2>
+  <div class="model-nav bar" aria-label="Turnos de la maqueta"><button data-part="2">3A · Exterior y transporte</button><button data-part="3">3B · Interior y distribución</button></div>
+  <section data-model="2" class="model-panel">
+   <p class="eyebrow">Parte 3 de 4 · Integrante 3 · 1 min 30 s</p>
+   <h3>3A · Cómo se mueve y se usa</h3>
+   <div class="model-layout"><div class="model-art model-front" role="img" aria-label="Esquema frontal de referencia con asa, pantalla, salidas y ruedas"><div class="model-handle"></div><div class="model-box"><div class="model-screen">Pantalla</div><div class="model-ports">Salidas ligeras</div><div class="model-ports heavy">Tomacorrientes</div></div><div class="model-wheels"><i></i><i></i></div></div>
+   <ol class="tour"><li><strong>Asa y cuatro ruedas</strong><span>Muestra cómo se agarra y se desplaza sobre una superficie irregular.</span></li><li><strong>Pantalla</strong><span>Señala dónde se mostrarían la carga y las horas estimadas de respaldo.</span></li><li><strong>Salidas separadas</strong><span>Identifica las conexiones para cargas ligeras y los tomacorrientes para equipos de mayor consumo.</span></li></ol></div>
+  </section>
+  <section data-model="3" class="model-panel" hidden>
+   <p class="eyebrow">Parte 3 de 4 · Integrante 4 · 1 min 30 s</p>
+   <h3>3B · Qué hay dentro y cómo se distribuye</h3>
+   <div class="model-layout"><div class="model-art model-inside" role="img" aria-label="Esquema interior de referencia con controlador e inversor arriba y batería abajo"><div class="model-box cutaway"><div>Controlador</div><div>Inversor</div><div class="model-battery">Batería en la base</div></div></div>
+   <ol class="tour"><li><strong>Compuerta lateral</strong><span>Ábrela y muestra el controlador y el inversor en la parte superior.</span></li><li><strong>Batería abajo</strong><span>Explica cómo su posición baja el centro de gravedad.</span></li><li><strong>Paneles por fuera</strong><span>Indica que el arreglo solar va fuera de la caja de 35 × 55 × 45 cm.</span></li></ol></div>
+  </section>
+  <p class="pending">Esquemas de apoyo para la demostración con la maqueta 1:1 de cartón reforzado y conexiones simuladas.</p>
+ </article>
+ <article class="slide" hidden>
+  <p class="eyebrow">Parte 4 de 4 · Integrante 5 · 3 min 30 s</p>
+  <h2>Qué cambió tras escuchar a especialistas y usuarias</h2>
+  <div class="bar speech-cues" aria-label="Señales de exposición"><button data-cue="experts">Revisión técnica</button><button data-cue="users">Lo que dijeron las usuarias</button><button data-cue="close">Iluminar y cerrar</button></div><div class="review-grid"><section id="experts-cue"><h3>Revisión técnica</h3><p>El Ing. David Quintana fue quien más orientó el rediseño, con aportes de Tim Dodge y Salvandy Contreras Avalos.</p><button data-live="5">Abrir revisión en el simulador</button></section>
+  <section id="users-cue"><h3>Entrevista grupal</h3><p>Tres usuarias destacaron el respaldo para el refrigerador y expresaron que necesitarían ayuda para usar el equipo con seguridad.</p><blockquote>«los electrodomésticos ya vienen de bolita»</blockquote></section></div>
+  <div class="table-scroll"><table class="validation"><thead><tr><th scope="col">Qué se observó</th><th scope="col">Qué se propuso cambiar</th></tr></thead><tbody>
+  <tr class="expert-row"><td>Disponibilidad de componentes y descarga profunda</td><td>Inversor de 1500 a 3000 W, batería comercial por confirmar y reserva de 10 a 20 %.</td></tr>
+  <tr class="expert-row"><td>Uso doméstico y protecciones</td><td>Iluminación a 220 V, comunicación con el BMS, puesta a tierra y protecciones eléctricas.</td></tr>
+  <tr class="social-row"><td>Clavijas redondas y necesidad de asistencia</td><td>Tomacorriente híbrido, salidas por colores e íconos, guía rápida, rótulos y pestillos.</td></tr>
+  </tbody></table></div>
+  <details class="expo-details" id="expo-review"><summary>Ver fichas de las mejoras técnicas del simulador</summary></details>
+  <p class="pending">La entrevista recogió una respuesta grupal. Se cubrieron cuatro de diez preguntas del SUS y quedó pendiente calcular el puntaje.</p>
+  <div class="neighborhood outage" id="closing-scene" data-neighborhood>
+<div class="landscape" aria-hidden="true">
+<div class="luna"></div><div class="constellation"></div><div class="hills"></div><div class="road"></div>
+<div class="neighbor n1"><i></i><i></i></div><div class="neighbor n2"><i></i><i></i></div><div class="neighbor n3"><i></i><i></i></div>
+<div class="solar-roof"></div><div class="energy-route"></div>
+<div class="person adult"><i></i><b></b><em></em></div><div class="person child"><i></i><b></b><em></em></div>
+</div><div class="scene-caption"><strong>La casa durante el corte</strong><button class="scene-switch" aria-pressed="false">Encender el respaldo</button></div></div>
+  <div class="slide-grid" id="closing-steps"><div><b>Maqueta 2.0</b><span>Incorporar los cambios de uso y traslado.</span></div><div><b>Ronda 2</b><span>Probar la maqueta con usuarias.</span></div><div><b>Recalcular</b><span>Confirmar los componentes del sistema.</span></div></div>
+ </article>
+ <nav class="deck-nav" aria-label="Diapositivas"><button id="prev-slide">← Anterior</button><span id="slide-counter" aria-live="polite"></span><button id="next-slide">Siguiente →</button></nav>
+</section>
+
+<dialog id="team" class="team-panel" aria-labelledby="team-title">
+<div class="team-top"><h2 id="team-title">Guía del equipo</h2><button id="close-team">Cerrar</button></div>
+<div class="team-body">
+<p>Selecciona tu parte para ensayar con el guion, el tiempo previsto y las señales de pantalla. Puedes dejar registrado quién presenta cada parte una vez que el equipo acuerde los turnos.</p>
+<div class="speaker-picker" id="speaker-picker" aria-label="Partes del guion"></div>
+<div class="speaker-meta"><strong id="speaker-title"></strong><label>Expone <select id="speaker-name"><option value="">Por asignar</option><option>Diego Gibu</option><option>Daniel Mallqui</option><option>Giacomo Melgarejo</option><option>Ruth Quispe</option><option>Iker Rojas</option></select></label><div class="bar"><span id="speaker-time" aria-label="Tiempo transcurrido y previsto"></span><button id="timer">Iniciar ensayo</button><button id="timer-reset">Reiniciar</button></div></div>
+<div class="speaker-tip" id="speaker-tip"></div>
+<div class="speech-copy" id="speaker-copy" tabindex="0"></div>
+<div class="cues"><button class="primary" id="speaker-slide">Abrir material de este turno</button></div>
+</div></dialog>
+<footer>UTEC · Proyectos Interdisciplinarios 3 · Sección C7 · Grupo 5</footer>
+<script>
+//CORE
+const DEF={Ppv:1000,Ah:80,SOC0:70,led:40,tv:65,fr:60,oth:80,useOth:1,Smn:10,Pinv:1500,ledAC:0,d:'1',sun:100,nph:3,phs:'d',save:0,kw:0,pulse:'i',mode:'A',Kp:0.04,Ki:0.4,Kd:0,Iref:20,G:30,tau:2};
+const FIX={Vbat:51.2,Smin:.1,Smax:.95,em:.95,ec:.95,ed:.92,ei:.92,Pinv:1500,frp:400,ph:30};
+function simulate(q){
+ const F=FIX,N=2881,dt=1/60,Vb=F.Vbat,En=Vb*q.Ah/1000,E0=q.SOC0/100*En,Emin=(q.Smn/100)*En,Emax=F.Smax*En;
+ const A=()=>new Float64Array(N),r={t:A(),hr:A(),Ppv_raw:A(),Ppv:A(),Pdc:A(),Pac:A(),Pl:A(),Ppl:A(),Ppb:A(),Pbl:A(),Pch:A(),Pds:A(),Pun:A(),Ib:A(),E:A(),SOC:A(),Iref:A(),Imeas:A(),err:A(),u:A(),Lw:[A(),A(),A(),A(),A()],Pcl:A()};
+ let I=0,ig=0,ep=0,df=0,E_prev;
+ for(let k=0;k<N;k++){
+  const t=k*dt,h=(k%1440)/60;r.t[k]=t;r.hr[k]=h;
+  const li=(h>=16||h<3)?q.led:0,pp=10*q.nph*(q.phs=='n'?(h>=20&&h<22):(h>=8&&h<10)),dc=(q.ledAC?0:li)+pp;
+  const pk=q.pulse=='m'?((k*dt%24)%1)<5/60:(k%60)<5,frd=q.fr+(pk?F.frp:0),sv=q.save,tv=(!sv&&h>=18&&h<22)?q.tv:0,ot=(!sv&&q.useOth&&h>=10&&h<16)?q.oth:0,kt=(k%1440>=1140&&k%1440<1145)?q.kw:0,ac=tv+frd+ot+kt+(q.ledAC?li:0);r.Lw[0][k]=li;r.Lw[1][k]=tv;r.Lw[2][k]=pp;r.Lw[3][k]=frd;r.Lw[4][k]=ot+kt;r.Pcl[k]=Math.max(ac-q.Pinv,0);
+  r.Pdc[k]=dc;r.Pac[k]=ac;r.Pl[k]=dc+ac;
+  const sh=(h>=6&&h<=18)?Math.sin(Math.PI*(h-6)/12):0;
+  r.Ppv_raw[k]=q.Ppv*sh*q.sun/100;r.Ppv[k]=F.em*r.Ppv_raw[k];
+  const Pla=dc+Math.min(ac,q.Pinv)/F.ei;
+  r.Ppl[k]=Math.min(r.Ppv[k],Pla);
+  const sur=Math.max(r.Ppv[k]-Pla,0),def=Math.max(Pla-r.Ppv[k],0);
+  const Ep=k==0?E0:r.E[k-1];
+  const Pca=Math.max((Emax-Ep)/(dt*F.ec)*1000,0),Pda=Math.max((Ep-Emin)*F.ed/dt*1000,0);
+  let Pc;
+  if(q.mode==='A'){Pc=Math.min(sur*F.ec,Pca);}
+  else{ // PID experimental, subpasos de 0.5 s
+   const Iav=Math.max(Math.min(sur*F.ec/Vb,(Emax-Ep)*1000/dt/Vb),0),Ir=Math.min(q.Iref,Iav);
+   if(Iav<=0){I=0;ig=0;ep=0;df=0;}
+   const ns=120,h2=60/ns,Tf=2*h2;let s=0,u=0,e=0;
+   for(let j=0;j<ns&&Iav>0;j++){e=Ir-I;ig=Math.min(Math.max(ig+q.Ki*e*h2,0),1);df=(Tf*df+(e-ep))/(Tf+h2);ep=e;
+    u=Math.min(Math.max(q.Kp*e+ig+q.Kd*df/h2,0),1);I+=h2/q.tau*(q.G*u-I);s+=Math.min(I,Iav);}
+   const Im=Iav>0?s/ns:0;Pc=Im*Vb;r.Iref[k]=Ir;r.Imeas[k]=Im;r.err[k]=Ir-Im;r.u[k]=u;}
+  r.Ppb[k]=Pc/F.ec;r.Pch[k]=Pc;
+  let Pd=0;if(def>0&&Ep>Emin)Pd=Math.min(def/F.ed,Pda);
+  r.Pds[k]=Pd;
+  r.E[k]=Math.min(Math.max(Ep+((Pc-Pd)/1000)*dt,Emin),Emax);
+  r.Pbl[k]=Pd*F.ed;r.Pun[k]=Math.max(def-r.Pbl[k],0);
+  r.Ib[k]=(Pc-Pd)/Vb;r.SOC[k]=100*r.E[k]/En;
+ }
+ const tz=a=>{let s=0;for(let k=1;k<N;k++)s+=(a[k]+a[k-1])/2*dt;return s/1000};
+ const mx=a=>a.reduce((m,v)=>Math.max(m,v),-1e9),mn=a=>a.reduce((m,v)=>Math.min(m,v),1e9);
+ r.En=En;r.E0=E0;r.res={
+  'Energía nominal [kWh]':En,'SOC mínimo [%]':mn(r.SOC),'SOC máximo [%]':mx(r.SOC),'Potencia solar máx. MPPT [W]':mx(r.Ppv),
+  'Potencia máx. cargas [W]':mx(r.Pl),'Potencia promedio [W]':r.Pl.reduce((a,b)=>a+b,0)/N,'Corriente máx. carga [A]':mx(r.Ib),'Corriente máx. descarga [A]':-mn(r.Ib),
+  'Energía solar [kWh]':tz(r.Ppv_raw),'Energía tras MPPT [kWh]':tz(r.Ppv),'Demanda [kWh]':tz(r.Pl),'Solar→cargas [kWh]':tz(r.Ppl),
+  'Solar→batería [kWh]':tz(r.Ppb),'Batería→cargas [kWh]':tz(r.Pbl),'Energía no atendida [kWh]':tz(r.Pun),'Potencia no atendida máx. [W]':mx(r.Pun)};
+ r.res['Potencia AC máx. [W]']=mx(r.Pac);r.res['Energía recortada por inversor [kWh]']=tz(r.Pcl);
+ r.aut=null;for(let k=0;k<N;k++)if(r.E[k]<=Emin+1e-9){r.aut=r.t[k];break;}
+ r.noSoport=mx(r.Pac)>q.Pinv;r.ok=!r.noSoport&&r.res['Energía no atendida [kWh]']<1e-3;
+ return r;}
+//ENDCORE
+const $=i=>document.getElementById(i),q={...DEF};let R,idx=0,play=false,acc=0,last=0,scenario='Caso base';
+const SEL={mode:[['A','A · MATLAB original'],['B','B · PID experimental']],phs:[['d','Día 08:00–10:00'],['n','Noche 20:00–22:00']],pulse:[['i','5 min exactos (ideal)'],['m','MATLAB (coma flotante)']]};
+const FM=[['Ppv','Paneles [Wp]'],['Ah','Batería [Ah]'],['Smn','Descarga mínima [%]'],['Pinv','Inversor [W]'],['SOC0','Batería al inicio [%]'],['sun','Radiación solar [%]'],['nph','Celulares (1–5)'],['phs','Horario celulares']];
+const bounds={Ppv:[0,1e9],Ah:[1,1e9],Smn:[0,95],Pinv:[1,1e9],SOC0:[0,95],sun:[0,100],nph:[1,5]};
+function buildForm(){
+ $('form').innerHTML=FM.map(([k,l])=>`<label><span>${l}</span>`+(SEL[k]?`<select data-k="${k}">${SEL[k].map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select>`:`<input data-k="${k}" type="number" min="${bounds[k][0]}" max="${bounds[k][1]}" step="any">`)+'</label>').join('');
+ const fields=$('form').querySelectorAll('[data-k]');
+ fields.forEach(e=>{
+  const k=e.dataset.k;
+  e.value=q[k];
+  e.onchange=()=>{
+   if(SEL[k])q[k]=e.value;
+   else if(Number.isFinite(e.valueAsNumber)){
+    const [min,max]=bounds[k];
+    const value=Math.min(max,Math.max(min,e.valueAsNumber));
+    q[k]=k==='nph'?Math.round(value):value;
+   }
+   q.SOC0=Math.max(q.Smn,q.SOC0);
+   fields.forEach(field=>field.value=q[field.dataset.k]);
+   scenario='Parámetros personalizados';run();
+  };
+ });
+}
+const KP=[['Estado de carga [%]','soc'],['Energía en batería [kWh]','ek'],['Generación solar [W]','pv'],['Demanda de la casa [W]','ld'],['Horas estimadas sin sol','hr'],['Estado','st']];
+$('kpi').innerHTML=KP.map(([l,i])=>`<div><b id="k_${i}"></b><span>${l}</span></div>`).join('');
+const f1=(v,d=1)=>v.toFixed(d), fmt=(v,d=1)=>v.toFixed(d).replace('.',',');
+function sz(c){const r=window.devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;if(!w)return null;if(c.width!==Math.round(w*r)||c.height!==Math.round(h*r)){c.width=Math.round(w*r);c.height=Math.round(h*r);}const g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);return[g,w,h];}
+const TC={tx:'#1c3129',mu:'#506358',gr:'#d7ded5',nb:'#eef1eb'};
+function chart(id,S,o={}){const z=sz($(id));if(!z)return;const[g,W,H]=z,ml=56,mt=60,mb=30,mr=14;
+ let lo=o.min,hi=o.max;if(lo==null){lo=1e9;hi=-1e9;S.forEach(s=>{for(let k=0;k<2881;k++){lo=Math.min(lo,s.d[k]);hi=Math.max(hi,s.d[k]);}});if(o.sym){hi=Math.max(Math.abs(lo),Math.abs(hi),1);lo=-hi;}else lo=Math.min(lo,0);if(hi-lo<1e-6)hi=lo+1;hi+=(hi-lo)*.05;}
+ const X=k=>ml+(W-ml-mr)*k/2880,Y=v=>H-mb-(H-mt-mb)*(v-lo)/(hi-lo);
+ const light=g.createLinearGradient(0,mt,0,H-mb);light.addColorStop(0,'#fff2cb');light.addColorStop(1,'#fffefa');
+ g.fillStyle=light;g.fillRect(ml,mt,W-ml-mr,H-mt-mb);
+ g.fillStyle='#e2eaf1';[[0,360],[1080,1800],[2520,2880]].forEach(([a,b])=>g.fillRect(X(a),mt,X(b)-X(a),H-mt-mb));
+ g.font='12px "Segoe UI",sans-serif';g.lineWidth=1;
+ for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4;g.strokeStyle=TC.gr;g.beginPath();g.moveTo(ml,Y(v));g.lineTo(W-mr,Y(v));g.stroke();g.fillStyle=TC.mu;g.textAlign='right';g.fillText(Math.abs(v)>=100?fmt(v,0):fmt(v,1),ml-6,Y(v)+4);}
+ g.textAlign='center';for(let h=0;h<=48;h+=W<390?12:6){g.strokeStyle=TC.gr;g.beginPath();g.moveTo(X(h*60),mt);g.lineTo(X(h*60),H-mb);g.stroke();g.fillStyle=TC.mu;g.textAlign=h===48?'right':'center';g.fillText(h+' h',X(h*60),H-10);}
+ (o.hl||[]).forEach(v=>{g.strokeStyle='#ff4d6d';g.setLineDash([6,4]);g.beginPath();g.moveTo(ml,Y(v));g.lineTo(W-mr,Y(v));g.stroke();g.setLineDash([]);g.fillStyle='#ff4d6d';g.textAlign='left';g.fillText(v+' %',ml+4,Y(v)-4);});
+ if(lo<0){g.strokeStyle=TC.mu;g.beginPath();g.moveTo(ml,Y(0));g.lineTo(W-mr,Y(0));g.stroke();}
+ S.forEach(s=>{g.beginPath();for(let k=0;k<2881;k++)k?g.lineTo(X(k),Y(s.d[k])):g.moveTo(X(k),Y(s.d[k]));g.strokeStyle=s.c;g.lineWidth=2.4;g.stroke();
+  if(s.f){g.lineTo(X(2880),Y(Math.max(lo,0)));g.lineTo(X(0),Y(Math.max(lo,0)));g.globalAlpha=.16;g.fillStyle=s.c;g.fill();g.globalAlpha=1;}});
+ g.strokeStyle=TC.tx;g.lineWidth=1.5;g.beginPath();g.moveTo(X(idx),mt);g.lineTo(X(idx),H-mb);g.stroke();
+ S.forEach(s=>{g.beginPath();g.arc(X(idx),Y(s.d[idx]),4,0,2*Math.PI);g.fillStyle=s.c;g.fill();g.strokeStyle='#fff';g.stroke();});
+ g.textAlign='left';g.font='bold 12px system-ui,sans-serif';
+ S.forEach((s,i)=>{const y=10+i*19;g.fillStyle=s.c;g.fillRect(ml,y,10,10);g.fillStyle=TC.tx;g.fillText(s.n+' · '+fmt(s.d[idx],1),ml+16,y+9);});
+}
+function bars(){const z=sz($('c5'));if(!z)return;const[g,W,H]=z;let a=0,b=0,d=0,u=0;
+ for(let k=1;k<=idx;k++){a+=(R.Ppl[k]+R.Ppl[k-1])/2;b+=(R.Ppb[k]+R.Ppb[k-1])/2;d+=(R.Pbl[k]+R.Pbl[k-1])/2;u+=(R.Pun[k]+R.Pun[k-1])/2;}
+ const v=[a,b,d,u].map(x=>x/60000),n=['Solar → cargas','Solar → batería','Batería → cargas','No atendida'],col=['#ffb020','#22e6a8','#ff8a3d','#ff4d6d'],mxv=Math.max(2,...v),bw=(W-60)/4;g.font='bold 15px "Segoe UI",sans-serif';g.textAlign='center';
+ v.forEach((x,i)=>{const h=(H-90)*x/mxv,x0=30+i*bw+bw*.15;g.fillStyle=col[i];g.fillRect(x0,H-40-h,bw*.7,h);g.fillStyle=TC.tx;g.fillText(fmt(x,3)+' kWh',x0+bw*.35,H-46-h,bw-4);g.font='13px "Segoe UI",sans-serif';g.fillStyle=TC.mu;g.fillText(n[i],x0+bw*.35,H-16,bw-4);g.font='bold 15px "Segoe UI",sans-serif';});
+ g.fillStyle=TC.mu;g.font='11px sans-serif';g.textAlign='left';g.fillText('Acumulado desde t=0 hasta el instante seleccionado',30,18);}
+function flow(id,p,rev,col){const e=$(id),on=p>0.5;e.style.opacity=on?1:.12;e.style.stroke=col;e.style.animationDuration=(on?Math.max(.25,1.6-p/500):9)+'s';e.style.animationDirection=rev?'reverse':'normal';}
+function upd(){if(!R)return;const k=idx,t=R.t[k],S=R.SOC[k],hr=R.hr[k],hh=Math.floor(hr),mm=Math.round((hr-hh)*60)%60;
+ $('sl').value=k;$('clk').textContent=t>=48?'Fin del corte · 48 h':`Día ${Math.floor(t/24)+1} · ${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')} (t=${f1(t,2)} h, min ${k})`;
+ let st;const dis=R.Pds[k]>0.01,chg=R.Pch[k]>0.01;
+ if(S<=(q.Smn+.001))st='Protección: SOC mínimo';else if(S>=94.999)st='Carga máxima';else if(chg)st='Cargando';else if(dis)st='Descargando';else st='En espera';
+ const un=R.Pun[k]>0.01||R.Pcl[k]>0.01,sc=S<=(q.Smn+.001)?'#ff5d5d':chg?'#3ddc97':dis?'#ff9a3d':'#4aa8ff';
+ const v={soc:f1(S,2),ek:f1(R.E[k],3),pv:f1(R.Ppv[k],0),ld:f1(R.Pl[k],0),ch:f1(R.Pch[k],0),ds:f1(R.Pds[k],0),un:f1(R.Pun[k],2),ib:f1(R.Ib[k],2),st,hr:f1(hrsRest(k),1),pm:f1(R.res['Potencia máx. cargas [W]'],0)+(R.noSoport?' ⚠ No soportado':'')};
+ for(const i in v){const e=$('k_'+i);if(e)e.textContent=v[i];}$('k_st').style.color=un?'#9a2440':'#16644e';
+ const res=R.res, lack=res['Energía no atendida [kWh]'], clipped=res['Energía recortada por inversor [kWh]'];
+ $('summary').textContent=`${scenario} · Balance en 48 h: ${fmt(res['Demanda [kWh]'],2)} kWh de demanda · ${fmt(res['SOC mínimo [%]'],1)} % de carga mínima · ${fmt(lack,3)} kWh sin atender`+(clipped>0?` · ${fmt(clipped,3)} kWh recortados por el inversor`:'');
+ bat(k,S,sc,st);
+  maq(k,hr,un);sky(hr,t);
+  chart('c1',[{d:R.SOC,c:'#207959',n:'Carga %',f:1}],{min:0,max:100,hl:[q.Smn,95]});
+ chart('c2',[{d:R.Ppv,c:'#946005',n:'Solar tras MPPT (W)',f:1},{d:R.Pl,c:'#17658d',n:'Demanda (W)',f:1}]);
+ chart('c3',[{d:R.Pch,c:'#207959',n:'Carga (W)',f:1},{d:R.Pds,c:'#a85324',n:'Descarga (W)',f:1}]);
+ bars();
+ if(!$('deck').hidden&&slideIndex===1)syncExpoTime();
+ }
+function run(){R=simulate(q);$('mtag').textContent=`${q.Ppv} Wp · ${q.Ah} Ah · sol ${q.sun} %`;
+ scenTable();upd();}
+function loop(ts){if(play){acc+=(ts-last)/1000*$('spd').value;const s=Math.floor(acc);if(s){acc-=s;idx=Math.min(2880,idx+s);if(idx>=2880)play=false;upd();}}last=ts;requestAnimationFrame(loop);}
+$('bPlay').onclick=()=>{if(idx>=2880)idx=0;play=true};$('bPause').onclick=()=>play=false;$('bRes').onclick=()=>{play=false;idx=0;upd()};
+$('bBk').onclick=()=>{idx=Math.max(0,idx-60);upd()};$('bFw').onclick=()=>{idx=Math.min(2880,idx+60);upd()};
+$('sl').oninput=e=>{idx=+e.target.value;upd()};
+$('bRst').onclick=()=>{Object.assign(q,DEF);scenario='Caso base';idx=0;play=false;buildForm();run()};
+$('bCsv').onclick=()=>{const c=['t_h','hora','Ppv_raw_W','Ppv_mppt_W','Pdc_W','Pac_W','Pload_W','Ppv_a_cargas_W','Ppv_a_bat_W','Pbat_a_cargas_W','Pcarga_W','Pdescarga_W','Ibat_A','E_kWh','SOC_pct','No_atendida_W','Recorte_inversor_W'],d=[R.t,R.hr,R.Ppv_raw,R.Ppv,R.Pdc,R.Pac,R.Pl,R.Ppl,R.Ppb,R.Pbl,R.Pch,R.Pds,R.Ib,R.E,R.SOC,R.Pun,R.Pcl];
+ let s=c.join(',')+'\n';for(let k=0;k<2881;k++)s+=d.map(a=>a[k]).join(',')+'\n';
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv'}));a.download='resultados_simulacion.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
+
+const lerp=(a,b,t)=>a.map((x,i)=>Math.round(x+(b[i]-x)*t)),dayF=h=>(h>=6&&h<=18)?Math.sqrt(Math.sin(Math.PI*(h-6)/12)):0;
+for(let i=0;i<34;i++){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',(i*137)%800);c.setAttribute('cy',(i*53)%100+4);c.setAttribute('r',i%3?0.9:1.5);$('stars').appendChild(c);}
+function sky(hr,t){
+ const d=dayF(hr), twilight=Math.max(0,1-Math.min(Math.abs(hr-6),Math.abs(hr-18))/3);
+ const tone=(night,noon,sunset)=>'rgb('+lerp(lerp(night,noon,d),sunset,twilight*.88)+')';
+ const top=tone([9,23,48],[41,111,173],[78,76,125]),low=tone([21,49,67],[171,210,220],[248,170,91]);
+ $('sky-top').setAttribute('stop-color',top);$('sky-bottom').setAttribute('stop-color',low);
+ $('solar-scene').style.setProperty('--horizon',`linear-gradient(${top},${low})`);
+ $('ridge').setAttribute('fill',tone([24,47,62],[57,103,104],[83,89,99]));
+ $('gnd').setAttribute('fill',tone([17,43,40],[44,96,72],[42,80,70]));
+ $('stars').style.opacity=1-Math.min(1,d*2);
+ const day=hr>=6&&hr<18,p=day?(hr-6)/12:((hr<6?hr+24:hr)-18)/12,x=(1-p)*(1-p)*120+2*(1-p)*p*400+p*p*680,y=(1-p)*(1-p)*125+2*(1-p)*p*-50+p*p*125;
+ $('sunG').setAttribute('cx',x);$('sunG').setAttribute('cy',y);$('sunG').style.opacity=day?1:0;
+ [['sun',day],['moon',!day]].forEach(([n,v])=>{$(n).setAttribute('cx',x);$(n).setAttribute('cy',y);$(n).style.opacity=v?1:0;});
+ $('solar-potential').textContent=fmt(R.Ppv[idx],0)+' W solares';
+ const hh=Math.floor(hr),mm=Math.round((hr-hh)*60)%60;$('solar-time').textContent=String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0');
+ $('solar-phase').textContent=t>=48?'Fin del corte · 48 h':`Día ${Math.floor(t/24)+1} de 2 · ${day?'Día':'Noche'}`;}
+function bat(k,S,sc,st){const y0=30,H=260,hg=H*S/100,top=y0+H-hg,net=R.Pch[k]-R.Pds[k],yy=v=>y0+H-H*v/100;
+ $('bfill').setAttribute('y',top+4);$('bfill').setAttribute('height',Math.max(hg-4,0));$('bfill').setAttribute('fill',sc);$('bwv').setAttribute('fill',sc);$('bwg').setAttribute('transform',`translate(80 ${top-4})`);
+ [['95',95],['10',q.Smn]].forEach(([n,v])=>{$('bl'+n).setAttribute('y1',yy(v));$('bl'+n).setAttribute('y2',yy(v));$('bt'+n).setAttribute('y',yy(v)+4);});
+ $('bt10').textContent=q.Smn+' % mín.';$('bsoc').textContent=f1(S,1)+' %';$('bst').textContent=st;$('bst').style.fill=sc;$('bbody').style.stroke=sc;$('bbody').style.color=sc;$('bbody').classList.toggle('pulse',Math.abs(net)>0.01);
+ const bb=$('bubs');[...bb.children].forEach(c=>{c.style.animationDirection=net<0?'reverse':'normal';c.style.display=Math.abs(net)>0.01?'':'none'});flow('BF',Math.abs(net),net<0,sc);$('bpw').textContent=net>0.01?`⚡ Entra ${f1(net,0)} W`:net<-0.01?`Sale ${f1(-net,0)} W`:'Sin transferencia';$('bpw').style.fill=sc;$('bdr').textContent=net>0.01?'solar → batería':net<-0.01?'batería → cargas':'';
+ const eu=R.E[k]-(q.Smn/100)*R.En,hrs=net>0.01?(FIX.Smax*R.En-R.E[k])/(net/1000):net<-0.01?eu/(-net/1000):null,tm=hrs==null?'—':(hrs>=1?f1(hrs,1)+' h':Math.round(hrs*60)+' min');
+ const it=[['Energía almacenada',f1(R.E[k],3)+' kWh'],['Energía útil',f1(eu,3)+' kWh'],['Potencia neta',f1(net,0)+' W'],[net>0?'Tiempo a carga máx.':'Tiempo a límite mín.',tm]];
+ $('bstats').innerHTML=it.map(([a,b])=>`<div><b style="color:${a=='Estado'?sc:'inherit'}">${b}</b><span>${a}</span></div>`).join('');}
+const DV=[['Iluminación','💡','DC',285,95],['Televisión','📺','AC',395,95],['Celulares','📱','DC',505,95],['Refrigerador','🧊','AC',615,95],['Otras cargas','🔌','AC',285,190]];
+(function(){const S=(a,b)=>'';let h='<rect x="15" y="85" width="125" height="130" rx="8" class="bx"/><text x="25" y="106" style="font-size:12px;font-weight:600">Bus DC</text><text id="mHs" x="25" y="140"></text><text id="mHb" x="25" y="162"></text><text id="mHl" x="25" y="190" style="fill:#8397ab"></text>'
+ +'<polygon points="225,62 492,10 760,62" fill="#6b3a2e"/><rect id="mbg" x="235" y="62" width="515" height="232"/>';
+ DV.forEach((d,i)=>{const yc=d[4]+35;h+=`<path id="mc${i}" class="fl" d="M140 150C200 150 ${d[3]-50} ${yc} ${d[3]} ${yc}"/>`});
+ DV.forEach((d,i)=>{h+=`<g class="dvg" id="mg${i}"><rect id="mr${i}" x="${d[3]}" y="${d[4]}" width="100" height="72" rx="6" class="bx"/><text x="${d[3]+8}" y="${d[4]+34}" style="font-size:28px">${d[1]}</text><text x="${d[3]+8}" y="${d[4]+52}" style="font-size:10px">${d[0]}<tspan id="mtype${i}"> · ${d[2]}</tspan></text><text id="mp${i}" x="${d[3]+8}" y="${d[4]+66}" style="font-size:12px;font-weight:700"></text></g>`});
+ h+='<text id="mw" x="395" y="270" style="fill:#ff5d5d;font-size:13px"></text>';$('maq').innerHTML=h;})();
+function maq(k,hr,un){const d=dayF(hr);$('mbg').setAttribute('fill',`rgb(${lerp([14,18,30],[70,102,140],d)})`);
+ const pw=R.Lw.map(a=>a[k]);$('mtype0').textContent=q.ledAC?' · AC':' · DC';
+ const fs=R.Ppl[k]+R.Pbl[k]>0?R.Ppl[k]/(R.Ppl[k]+R.Pbl[k]):0,col='rgb('+lerp([255,154,61],[245,184,61],fs)+')',net=R.Pch[k]-R.Pds[k];
+ pw.forEach((p,i)=>{const on=p>0,c=$('mc'+i);flow('mc'+i,p,false,col);c.style.strokeWidth=on?2+Math.min(7,p/60):2;
+  $('mg'+i).style.opacity=on?1:.4;$('mr'+i).style.stroke=on?col:'#263445';$('mr'+i).style.color=col;$('mr'+i).classList.toggle('pulse',on);$('mp'+i).textContent=on?f1(p,0)+' W':'apagado';});
+ $('mHs').textContent='☀ Solar '+f1(R.Ppv[k],0)+' W';$('mHb').textContent=net>0.01?'🔋 Carga +'+f1(net,0)+' W':net<-0.01?'🔋 Descarga '+f1(-net,0)+' W':'🔋 En espera';$('mHl').textContent='Demanda '+f1(R.Pl[k],0)+' W';
+ $('mw').textContent=un?'⚠ Suministro insuficiente (el modelo no define qué carga se desconecta)':'';}
+const TB=[['g','Simulación'],['c','Gráficas'],['e','Escenarios'],['m','Mejoras del diseño']];
+function tab(t){document.querySelectorAll('[data-t]').forEach(e=>e.style.display=e.dataset.t.split(' ').includes(t)?'':'none');$('tabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k==t));$('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===t));if(R){upd();document.querySelectorAll('[data-t]').forEach(panel=>{if(panel.style.display!=='none')animateIn(panel);});}}
+$('tabs').innerHTML=TB.map(([k,l])=>`<button data-k="${k}">${l}</button>`).join('');$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>tab(b.dataset.k));
+document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{idx=(idx>=1440?1440:0)+(+b.dataset.h)*60;upd();});
+tab('g');
+(function(){ const bb=$('bubs');for(let i=0;i<9;i++){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',100+i*26);c.setAttribute('cy',280);c.setAttribute('r',3+i%3*2);c.setAttribute('class','bub');c.style.animationDelay=(i*.27)+'s';bb.appendChild(c);}})();
+document.querySelectorAll('canvas:not(#c5)').forEach(c=>{c.onmousedown=c.onmousemove=e=>{if(e.buttons){const r=c.getBoundingClientRect();idx=Math.round(Math.min(1,Math.max(0,(e.clientX-r.left-56)/(r.width-70)))*2880);upd();}}});
+window.onresize=()=>R&&upd();
+const D1={d:'1',Ppv:1000,Ah:80,Smn:10,Pinv:1500,ledAC:0},D2={d:'2',Ppv:1100,Ah:100,Smn:20,Pinv:3000,ledAC:1},BASE={nph:3,phs:'d',sun:100,SOC0:70,save:0,kw:0};
+const SC=[['4 celulares de noche, sol completo',{nph:4,phs:'n'}],['5 celulares de noche, sol completo',{nph:5,phs:'n'}],['Día nublado: sol al 40 %',{nph:4,phs:'n',sun:40}],['Día nublado: sol al 35 %',{nph:4,phs:'n',sun:35}],['Batería al 30 % y sol al 50 %',{nph:4,phs:'n',sun:50,SOC0:30}],['Modo ahorro y sol al 30 %',{nph:4,phs:'n',save:1,sun:30}],['Sin sol desde 95 % · todas las cargas',{nph:4,phs:'n',SOC0:95,sun:0},1],['Sin sol desde 95 % · modo ahorro',{nph:4,phs:'n',SOC0:95,sun:0,save:1},1],['Hervidor de 2000 vatios',{kw:2000}]];
+function hrsRest(k){let s=0,n=0;for(let j=Math.max(0,k-59);j<=k;j++){s+=R.Pl[j];n++;}return Math.max(R.E[k]-(q.Smn/100)*R.En,0)/(s/n/(0.92*0.92)/1000);}
+function cell(r,a){const x=r.res;let c,k;if(r.noSoport){c='No soportado';k='r'}else if(a){c='Dura '+Math.round(r.aut)+' h';k='a'}else if(x['Energía no atendida [kWh]']>1e-3){{const u=x['Energía no atendida [kWh]'];c='Faltan '+fmt(u,u<0.01?3:2)+' kWh'};k='r'}else{c='Cumple';k='g'}return `<span class="ch2 ${k}">${c}</span><small>mínimo ${fmt(x['SOC mínimo [%]'],1)} %</small>`;}
+const tableResults=SC.map(([name,params,autonomy])=>[
+ name, ...[D1,D2].map(design=>simulate({...DEF,...design,...BASE,...params})), autonomy
+]);
+function scenTable(){
+ $('bSave').textContent='Ahorro: '+(q.save?'sí':'no');$('bSave').setAttribute('aria-pressed',!!q.save);
+ [['dOrig','1'],['dNew','2']].forEach(([id,design])=>{
+  $(id).classList.toggle('on',q.d===design);
+  $(id).setAttribute('aria-pressed',q.d===design);
+ });
+}
+$('sct').innerHTML='<thead><tr><th scope="col">Escenario</th><th scope="col">Diseño original</th><th scope="col">Diseño 2.0</th></tr></thead><tbody>'+
+ tableResults.map(([name,original,revised,autonomy],i)=>`<tr><td><button class="scenario" data-case="${i}">${name}</button></td><td>${cell(original,autonomy)}</td><td>${cell(revised,autonomy)}</td></tr>`).join('')+'</tbody>';
+$('sct').querySelectorAll('[data-case]').forEach(button=>button.onclick=()=>{
+ const [name,params]=SC[button.dataset.case];
+ Object.assign(q,DEF,q.d==='2'?D2:D1,BASE,params);
+ scenario=name;idx=0;play=false;buildForm();run();tab('g');$('tabs').scrollIntoView({block:'start'});$('tabs').querySelector('.on').focus({preventScroll:true});
+});
+$('bSave').onclick=()=>{q.save=q.save?0:1;scenario='Parámetros personalizados';run();};
+function selectDesign(design){
+ Object.assign(q,design);
+ q.SOC0=Math.max(q.Smn,q.SOC0);
+ buildForm();run();
+}
+$('dOrig').onclick=()=>selectDesign(D1);
+$('dNew').onclick=()=>selectDesign(D2);
+
+const slides=[...$('deck').querySelectorAll('.slide')];
+const turns=[{part:1,label:'Parte 1'},{part:2,label:'Parte 2'},{part:3,label:'Parte 3A'},{part:3,label:'Parte 3B'},{part:4,label:'Parte 4'}];
+document.querySelectorAll('[data-part]').forEach(button=>button.onclick=()=>showSlide(Number(button.dataset.part)));
+let slideIndex=0, inLiveDemo=false;
+const portableVisuals=['solar-scene','bbody','maq','c1','c2','c3','c5'].map(id=>{
+ const panel=$(id).closest('[data-t]'), home=document.createComment('Ubicación original de '+id);
+ panel.before(home);return {panel,home};
+});
+const improvements=$('simulator').querySelector('[data-t="m"]');
+const improvementsHome=document.createComment('Ubicación original de las mejoras');
+improvements.before(improvementsHome);
+function placeExpoVisuals(part){
+ portableVisuals.forEach(({panel,home})=>{
+  if(part===2){$('expo-panels').append(panel);panel.style.display='';}
+  else if(panel.parentNode!==home.parentNode){home.after(panel);}
+ });
+ if(part===4){$('expo-review').append(improvements);improvements.style.display='';}
+ else if(improvements.parentNode!==improvementsHome.parentNode){improvementsHome.after(improvements);}
+}
+function setExpoHour(minute){
+ play=false;idx=minute;upd();syncExpoTime();
+}
+function syncExpoTime(){
+ $('expo-minute').value=idx;
+ $('expo-scenario').textContent=$('summary').textContent;
+ $('expo-clock').textContent=$('clk').textContent.split(' (')[0];
+ document.querySelectorAll('[data-expo-hour]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.expoHour)*60===idx));
+ $('expo-design').textContent=q.d==='1'?'Cambiar a diseño 2.0':'Volver al diseño original';
+}
+let expoDemoStarted=false;
+$('expo-minute').oninput=e=>setExpoHour(Number(e.target.value));
+$('expo-design').onclick=()=>{selectDesign(q.d==='1'?D2:D1);syncExpoTime();};
+document.querySelectorAll('[data-expo-hour]').forEach(b=>b.onclick=()=>setExpoHour(Number(b.dataset.expoHour)*60));
+let cueTimer;
+function lightHouse(scene,on){
+ scene.classList.toggle('powered',on);
+ const button=scene.querySelector('.scene-switch');
+ button.setAttribute('aria-pressed',on);
+ button.textContent=on?'Mostrar el corte':'Encender el respaldo';
+ scene.querySelector('strong').textContent=on?'Vuelve la luz en casa':'La casa durante el corte';
+}
+document.querySelectorAll('.scene-switch').forEach(button=>button.onclick=()=>{
+ clearTimeout(cueTimer);
+ const scene=button.closest('[data-neighborhood]');
+ lightHouse(scene,!scene.classList.contains('powered'));
+});
+function pointTo(node){
+ node.classList.remove('cue-focus');
+ void node.offsetWidth;
+ node.classList.add('cue-focus');
+ node.scrollIntoView({block:'center',behavior:reducedMotion()?'instant':'smooth'});
+}
+const cues={
+ outage(){
+  lightHouse($('opening-scene'),false);
+  pointTo($('opening-scene'));
+ },
+ context(){pointTo($('climate-cue'));},
+ supply(){
+  const scene=$('opening-scene'),flow=$('supply-flow');
+  lightHouse(scene,false);
+  flow.classList.remove('energy-sequence');void flow.offsetWidth;flow.classList.add('energy-sequence');
+  pointTo(scene);
+  cueTimer=setTimeout(()=>lightHouse(scene,true),reducedMotion()?0:1550);
+ },
+ solar(){
+  loadReference(12);
+  pointTo($('c2').closest('[data-t]'));
+ },
+ battery(){
+  loadReference(22);
+  pointTo($('bbody').closest('[data-t]'));
+ },
+ compare(){
+  $('compare-cue').open=true;
+  pointTo($('compare-cue'));
+  const rows=$('expo-results').querySelectorAll('tr');
+  rows.forEach(row=>row.classList.remove('read-row'));
+  void $('expo-results').offsetWidth;
+  rows.forEach((row,i)=>{if(i>=1&&i<=4){row.style.setProperty('--row-delay',((i-1)*.55)+'s');row.classList.add('read-row');}});
+ },
+ experts(){pointTo($('experts-cue'));document.querySelectorAll('.expert-row').forEach(row=>animateIn(row));},
+ users(){pointTo($('users-cue'));document.querySelectorAll('.social-row').forEach(row=>animateIn(row));},
+ close(){
+  const scene=$('closing-scene');
+  lightHouse(scene,false);pointTo(scene);
+  cueTimer=setTimeout(()=>{
+   lightHouse(scene,true);
+   animateIn($('closing-steps'));
+  },reducedMotion()?0:400);
+ }
+};
+function loadReference(hour){
+ Object.assign(q,DEF,D1,BASE,SC[0][1]);
+ scenario=SC[0][0];idx=hour*60;play=false;buildForm();run();
+}
+document.querySelectorAll('[data-cue]').forEach(button=>button.onclick=()=>{
+ clearTimeout(cueTimer);
+ button.parentNode.querySelectorAll('button').forEach(cue=>cue.setAttribute('aria-pressed',cue===button));
+ cues[button.dataset.cue]();
+});
+
+function showSlide(index){
+ clearTimeout(cueTimer);
+ slideIndex=Math.max(0,Math.min(index,turns.length-1));
+ play=false;inLiveDemo=false;
+ $('simulator').hidden=true;$('deck').hidden=false;
+ const panel=slides[turns[slideIndex].part-1];
+ slides.forEach(slide=>slide.hidden=slide!==panel);
+ document.querySelectorAll('[data-model]').forEach(model=>model.hidden=Number(model.dataset.model)!==slideIndex);
+ document.querySelectorAll('[data-part]').forEach(button=>{
+  const target=Number(button.dataset.part);
+  button.setAttribute('aria-pressed',button.closest('.model-nav')?target===slideIndex:turns[target].part===turns[slideIndex].part);
+ });
+ placeExpoVisuals(turns[slideIndex].part);
+ if(slideIndex===1){
+  if(!expoDemoStarted){Object.assign(q,DEF,D1,BASE,SC[0][1]);scenario=SC[0][0];idx=22*60;buildForm();run();expoDemoStarted=true;}
+  else upd();
+  syncExpoTime();
+ }
+ animateIn(panel);
+ $('slide-counter').textContent=turns[slideIndex].label+' · Integrante '+(slideIndex+1);
+ $('prev-slide').disabled=slideIndex===0;$('next-slide').disabled=slideIndex===turns.length-1;
+ $('presentation').textContent='Ir al simulador';window.scrollTo(0,0);
+}
+function showSimulator(demo){
+ clearTimeout(cueTimer);
+ inLiveDemo=demo;play=false;placeExpoVisuals(0);$('deck').hidden=true;$('simulator').hidden=false;tab('g');
+ $('hero').hidden=demo;
+ $('hero').style.display=demo?'none':'';
+ $('presentation').textContent=demo?'Volver a '+turns[slideIndex].label:'Modo exposición';
+ window.scrollTo(0,0);upd();
+}
+$('presentation').onclick=()=>inLiveDemo?showSlide(slideIndex):$('deck').hidden?showSlide(slideIndex):showSimulator(false);
+$('open-live').onclick=()=>{
+ showSimulator(true);
+ Object.assign(q,DEF,D1,BASE,SC[0][1]);scenario=SC[0][0];idx=22*60;buildForm();run();tab('g');
+};
+document.querySelectorAll('[data-live]').forEach(button=>button.onclick=()=>{
+ if(button.dataset.live==='5'){showSimulator(true);tab('m');return;}
+ const selected=button.dataset.live==='3'?6:3;
+ Object.assign(q,DEF,q.d==='2'?D2:D1,BASE,SC[selected][1]);
+ scenario=SC[selected][0];idx=22*60;play=false;buildForm();run();
+});
+$('prev-slide').onclick=()=>showSlide(slideIndex-1);
+$('next-slide').onclick=()=>showSlide(slideIndex+1);
+$('full').onclick=async()=>{
+ try{
+  if(document.fullscreenElement)await document.exitFullscreen();
+  else await document.documentElement.requestFullscreen();
+ }catch{
+  $('full').textContent='Pantalla completa no disponible';
+ }
+};
+document.addEventListener('fullscreenchange',()=>$('full').textContent=document.fullscreenElement?'Salir de pantalla completa':'Pantalla completa');
+document.addEventListener('keydown',e=>{
+ if($('team').open||/INPUT|SELECT/.test(e.target.tagName))return;
+ if(!$('deck').hidden){
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();showSlide(slideIndex+(e.key==='ArrowRight'?1:-1));}
+  return;
+ }
+ if(e.key==='Escape'&&inLiveDemo){showSlide(slideIndex);return;}
+ if(e.code==='Space'&&!/BUTTON|SUMMARY/.test(e.target.tagName)){$(play?'bPause':'bPlay').click();e.preventDefault();}
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+  e.preventDefault();idx=Math.min(2880,Math.max(0,idx+(e.key==='ArrowRight'?1:-1)*(e.shiftKey?60:1)));upd();
+ }
+});
+$('slide-demand').textContent=fmt(simulate(DEF).res['Demanda [kWh]'],2)+' kWh';
+$('expo-daily').textContent=fmt(simulate(DEF).res['Demanda [kWh]']/2,2)+' kWh al día';
+$('expo-results').innerHTML=[0,2,3,6,7,8].map(i=>{
+ const [name,original,revised,autonomy]=tableResults[i];
+ return '<tr><th scope="row">'+name+'</th><td>'+cell(original,autonomy)+'</td><td>'+cell(revised,autonomy)+'</td></tr>';
+}).join('');
+buildForm();run();requestAnimationFrame(loop);
+
+const speakerScript=[["[Pulsa «Mostrar el corte». Deja la casa a oscuras mientras hablas.]", "Buenos días. Somos el Grupo 5 de Proyectos Interdisciplinarios 3. Imaginen que llegan a casa y, de un momento a otro, se apagan los focos. El celular tiene poca batería y el refrigerador deja de funcionar. Si el corte dura unas horas, algo tan simple como conservar lo que compramos para comer se vuelve una preocupación. Una señora con la que conversamos lo resumió así: quiere que no se le malogren las comidas. Esa preocupación nos ayudó a definir qué queríamos mantener funcionando.", "[Pulsa «Mostrar el contexto». Señala los tres hitos.]", "El contexto también importa. Según el comunicado del ENFEN del trece de noviembre de 2026, el Niño Costero había empezado en marzo y se proyectaba que mantuviera una magnitud extraordinaria hasta febrero de 2027, con un debilitamiento progresivo hasta julio. Eso nos llevó a preguntarnos cómo podría prepararse una familia que necesita cubrir lo esencial si se queda sin electricidad.", "[Pulsa «Mostrar el respaldo». Sigue el recorrido sol, paneles, batería y vivienda. Pausa al encenderse las ventanas.]", "Nuestra propuesta es un sistema transportable de respaldo solar. Los paneles generan electricidad durante el día. Parte de esa energía se usa en el momento y parte puede guardarse en la batería. Cuando cae la noche o baja la generación, la batería entrega la energía que tiene almacenada. Pensamos en tres necesidades: iluminar la casa, poder comunicarse y conservar los alimentos.", "Para dimensionar el sistema usamos horarios y potencias de referencia. En ese caso base, las cargas programadas requieren alrededor de tres kilovatios hora y medio por día. Esa cifra describe la vivienda que modelamos y sus hábitos de consumo. Lo siguiente fue comprobar cuánto tiempo podía sostenerlos la batería si cambiaba la cantidad de sol. Mi compañero les va a mostrar esa prueba."], ["[Pulsa «Sol y demanda». Señala el cielo y las dos curvas.]", "Simulamos un corte de cuarenta y ocho horas, minuto a minuto. La curva solar sube durante el día y cae al llegar la noche. La demanda de la vivienda sigue su propio horario: el refrigerador entra por ciclos, los focos se usan de noche y los celulares se cargan en un horario definido. Por eso importa tanto cuándo se consume la energía como cuánto se consume en total.", "[Pulsa «La batería de noche». Señala la batería y los equipos de la vivienda.]", "Ahora son las diez de la noche. Ya no hay generación solar y podemos ver qué equipos siguen demandando energía. La batería cubre esa demanda mientras tenga carga por encima de la reserva de protección. En la gráfica, esa reserva aparece marcada. El porcentaje que vemos en la batería corresponde a ese minuto; el mínimo de la tabla se toma a lo largo de los dos días.", "[Pulsa «Comparar escenarios». Señala primero 40 %, luego 35 % y finalmente las dos filas sin sol.]", "Con el cuarenta por ciento de la curva solar de referencia, el original baja a cerca de catorce y medio por ciento de carga y el diseño revisado baja a treinta y cinco por ciento. Si reducimos el sol al treinta y cinco por ciento, al original le faltan casi medio kilovatio hora y en el revisado faltan unas milésimas. Si partimos del noventa y cinco por ciento de batería y quitamos el sol por completo, el original dura alrededor de veintiuna horas con la demanda programada y veintiséis en modo ahorro. En ahorro se apagan la televisión y otras cargas programadas.", "El diseño revisado usa mil cien vatios pico de paneles y una batería de cien amperios hora como supuesto. Esa capacidad todavía se debe confirmar. El peso cercano a setenta y cinco kilos y el costo entre seis mil y nueve mil quinientos soles son estimaciones del proyecto. Ahora les mostramos cómo se organizó la unidad para trasladarla y conectarla."], [], [], ["[Pulsa «Revisión técnica». Señala las filas verdes.]", "La simulación nos mostró en qué condiciones alcanzaba la energía. Para acercar el diseño a una vivienda real pedimos una revisión técnica. El ingeniero David Quintana fue quien más orientó los cambios, con aportes de Tim Dodge y Salvandy Contreras Avalos. Revisamos la disponibilidad de componentes y elevamos del diez al veinte por ciento la reserva mínima de batería. Propusimos un inversor de tres mil vatios y focos comunes de doscientos veinte voltios. También incorporamos al diseño la comunicación del inversor con la batería y protecciones eléctricas. La batería comercial sigue pendiente de confirmar.", "[Pulsa «Lo que dijeron las usuarias». Deja el testimonio a la vista.]", "La otra revisión fue con tres usuarias, en una sola entrevista grupal. Ellas le vieron valor al respaldo para el refrigerador, pero dijeron que necesitarían ayuda para usar el equipo con seguridad. Una observación muy concreta fue que sus electrodomésticos ya venían con clavijas redondas. Ese comentario dio lugar a un tomacorriente híbrido. La necesidad de orientación se tradujo en salidas identificadas con colores e íconos, una guía rápida y rótulos. También se propusieron pestillos para la tapa. La entrevista fue una primera prueba y la medición completa de usabilidad queda para la siguiente ronda.", "[Pulsa «Iluminar y cerrar». Pausa cuando se encienda la casa. Señala los tres próximos pasos.]", "Empezamos con una familia a oscuras y una refrigeradora apagada. La simulación nos ayudó a ver cuánto respaldo podía dar la propuesta. Los especialistas nos ayudaron a elegir componentes y protecciones. Las usuarias nos hicieron ver cuánto importa que alguien pueda reconocer dónde conectar cada equipo y sepa qué hacer durante el corte.", "Lo que sigue es incorporar los cambios a la maqueta dos punto cero, volver a probarla con usuarias y recalcular con los componentes confirmados. Muchas gracias."]];
+const speakerParts=[["Problema y propuesta", 180, "Proyecta la vivienda, la línea de tiempo y el flujo sol, paneles, batería y vivienda.", "Ahora veremos cómo pusimos a prueba la propuesta."], ["Evaluación técnica", 210, "Abre la demo nocturna. Vuelve a la tabla para comparar el 35 % de sol y los casos sin sol.", "Ahora vamos a mostrar cómo se organiza físicamente la unidad."], ["Maqueta · Exterior y transporte", 90, "Mientras proyectas el esquema frontal, señala en la maqueta el asa, las ruedas, la pantalla y las salidas.", "Mi compañero mostrará cómo se ordenaron los componentes por dentro."], ["Maqueta · Interior y distribución", 90, "Cambia a 3B y abre la compuerta. Señala la batería, el inversor, el controlador y la ubicación externa de los paneles.", "A continuación veremos qué cambió tras la revisión."], ["Validación y cierre", 210, "Compara las dos columnas; pasa a las mejoras y termina con la casa iluminada y los tres próximos pasos.", "Muchas gracias."]];
+let speakerIndex=0,elapsed=0,timerStarted=null;
+let assignments={};
+try{assignments=JSON.parse(localStorage.getItem('solar-speakers-four-parts'))||{};}catch{}
+$('speaker-name').onchange=()=>{
+ assignments[speakerIndex]=$('speaker-name').value;
+ try{localStorage.setItem('solar-speakers-four-parts',JSON.stringify(assignments));}catch{}
+};
+const reducedMotion=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function animateIn(panel){
+ if(reducedMotion())return;
+ panel.classList.remove('enter');void panel.offsetWidth;panel.classList.add('enter');
+}
+document.addEventListener('click',event=>{
+ const button=event.target.closest('button');
+ if(!button||button.disabled||reducedMotion())return;
+ const bounds=button.getBoundingClientRect(),wave=document.createElement('span');
+ wave.className='ripple';wave.setAttribute('aria-hidden','true');
+ wave.style.setProperty('--x',(event.detail?event.clientX-bounds.left:bounds.width/2)+'px');
+ wave.style.setProperty('--y',(event.detail?event.clientY-bounds.top:bounds.height/2)+'px');
+ button.appendChild(wave);wave.addEventListener('animationend',()=>wave.remove(),{once:true});
+ setTimeout(()=>wave.remove(),700);
+});
+function formatTime(seconds){
+ return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+}
+function renderTimer(){
+ const seconds=Math.floor(elapsed+(timerStarted===null?0:(performance.now()-timerStarted)/1000));
+ $('speaker-time').textContent=formatTime(seconds)+' / '+formatTime(speakerParts[speakerIndex][1]);
+ $('timer').textContent=timerStarted!==null?'Pausar':seconds?'Continuar':'Iniciar ensayo';
+}
+function pauseTimer(){
+ if(timerStarted!==null)elapsed+=(performance.now()-timerStarted)/1000;
+ timerStarted=null;renderTimer();
+}
+function pickSpeaker(index){
+ speakerIndex=index;timerStarted=null;elapsed=0;renderTimer();
+ const [title,,cue,handoff]=speakerParts[index];
+ $('speaker-title').textContent=title;
+ $('speaker-name').value=assignments[index]||'';
+ $('speaker-tip').innerHTML='<p><strong>En pantalla</strong> · '+cue+'</p><p><strong>Transición</strong> · '+handoff+'</p>';
+ $('speaker-copy').innerHTML=speakerScript[index].length?speakerScript[index].map(p=>p.startsWith('[')?'<p class="stage-direction">'+p+'</p>':'<p>'+p+'</p>').join(''):'<p><strong>Demostración libre.</strong> Usa la maqueta física y el esquema de tu turno.</p>';
+ $('speaker-copy').scrollTop=0;
+ $('speaker-picker').querySelectorAll('button').forEach((button,i)=>button.setAttribute('aria-pressed',i===index));
+}
+$('speaker-picker').innerHTML=speakerParts.map((part,i)=>'<button data-speaker="'+i+'">'+turns[i].label+' · '+formatTime(part[1])+'</button>').join('');
+$('speaker-picker').querySelectorAll('button').forEach(button=>button.onclick=()=>pickSpeaker(Number(button.dataset.speaker)));
+$('open-team').onclick=()=>{
+ if($('team').open)return;
+ play=false;
+ if($('deck').hidden&&!inLiveDemo){renderTimer();}else if(slideIndex!==speakerIndex)pickSpeaker(slideIndex);
+ $('team').showModal();
+};
+$('close-team').onclick=()=>$('team').close();
+$('team').addEventListener('close',pauseTimer);
+$('speaker-slide').onclick=()=>{$('team').close();showSlide(speakerIndex);};
+$('timer').onclick=()=>{
+ if(timerStarted!==null)pauseTimer();
+ else{timerStarted=performance.now();renderTimer();}
+};
+$('timer-reset').onclick=()=>{timerStarted=null;elapsed=0;renderTimer();};
+setInterval(()=>{if(timerStarted!==null)renderTimer();},250);
+pickSpeaker(0);
+
+</script></body></html>
